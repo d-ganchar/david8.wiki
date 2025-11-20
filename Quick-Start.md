@@ -57,8 +57,6 @@ for _qb in [
     print(query.get_parameters())
     print(query.get_tuple_parameters())
     print(query.get_list_parameters())
-
-
 # [INFO]: SELECT %(p1)s AS first_param, %(p2)s AS second_param, column_name FROM table_name {'p1': 1, 'p2': 2}
 # {'p1': 1, 'p2': 2}
 # (1, 2)
@@ -83,4 +81,99 @@ for _qb in [
 # {'1': 1, '2': 2}
 # (1, 2)
 # [1, 2]
+```
+
+## ClickHouse
+
+```bash
+$ docker run -d --name david8_clickhouse -p 9000:9000 -e CLICKHOUSE_USER=david8 -e CLICKHOUSE_PASSWORD=david8 -d clickhouse/clickhouse-server:25.9.5.21
+$ pip install clickhouse-driver==0.2.10
+```
+
+💡 It's better to use [david8_clickhouse](https://github.com/d-ganchar/david8_clickhouse) instead of `get_default_qb()`
+
+```python
+from david8 import get_default_qb
+from david8.functions import count
+from david8.predicates import ne
+from clickhouse_driver import Client
+
+client = Client('localhost', user='david8', password='david8',)
+query = (
+    get_default_qb()
+    .select(
+        'database',
+        count('').as_('tables'),
+    )
+    .from_table('tables', db_name='system')
+    .where(ne('database', 'INFORMATION_SCHEMA'))
+    .group_by('database')
+)
+
+print(client.execute(query.get_sql(), query.get_parameters()))
+# [INFO]: SELECT database, count() AS tables FROM system.tables WHERE database != %(p1)s GROUP BY database {'p1': 'INFORMATION_SCHEMA'}
+# [('system', 113), ('information_schema', 20)]
+```
+
+## PostgreSQL
+
+```bash
+docker run --name david8_postgres -e POSTGRES_PASSWORD=david8 -e POSTGRES_DB=david8 -e POSTGRES_USER=david8 -p 5432:5432 -d postgres:16
+```
+
+💡 It's better to use [david8_postgresql](https://github.com/d-ganchar/david8_postgresql) instead of `get_default_qb()`
+
+**psycopg2** example(`pip install psycopg2==2.9.11`):
+```python
+import psycopg2
+from david8 import get_default_qb
+from david8.functions import count
+from david8.predicates import ne
+
+connection = psycopg2.connect(user='david8', password='david8', host='127.0.0.1', port='5432', database='david8')
+query = (
+    get_default_qb().
+    select(
+        'relkind',
+        count('*').as_('obj_counter'),
+    )
+    .from_table('pg_class', db_name='pg_catalog')
+    .where(ne('relkind', 't'))
+    .group_by('relkind')
+    .order_by('relkind')
+)
+
+cursor = connection.cursor()
+cursor.execute(query.get_sql(), query.get_parameters())
+print(cursor.fetchall())
+```
+
+**psycopg3** example(`pip install psycopg==3.2.12`):
+
+```python
+import psycopg
+from david8 import get_default_qb
+from david8.param_styles import FormatParamStyle
+from david8.functions import count
+from david8.predicates import ne
+conn = psycopg.connect('dbname=david8 user=david8 password=david8 host=127.0.0.1 port=5432')
+conn.autocommit = True
+
+query = (
+    get_default_qb(FormatParamStyle())
+    .select(
+        'relkind',
+        count('*').as_('obj_counter'),
+    )
+    .from_table('pg_class', db_name='pg_catalog')
+    .where(ne('relkind', 't'))
+    .group_by('relkind')
+    .order_by('relkind')
+)
+
+with conn.cursor() as cursor:
+    cursor.execute(query.get_sql(), query.get_tuple_parameters())
+    print(cursor.fetchall())
+# [INFO]: SELECT relkind, count(*) AS obj_counter FROM pg_catalog.pg_class WHERE relkind != %s GROUP BY relkind ORDER BY relkind {'1': 't'}
+# [('i', 164), ('r', 68), ('v', 141)]
 ```
