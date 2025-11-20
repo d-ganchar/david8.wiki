@@ -74,3 +74,4 @@ from david8.expressions import param, val
 | `ge_c('col_name', 9)` | `column1 >= column2` |  |
 | `lt_c('col_name', 27)` | `column1 < column2` |  |
 | `ne_c('col_name', 'name')` | `column1 != column2` |  |
+| `between('last_visit', '2023-01-01', '2024-01-01')` | `last_visit BETWEEN %(p1)s AND %(p2)s` | see: [test](https://github.com/d-ganchar/david8/blob/main/tests/test_predicates.py), `{'p1': '2023-01-01', 'p2': '2024-01-01'}` |
