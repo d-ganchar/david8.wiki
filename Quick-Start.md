@@ -1,4 +1,8 @@
-⚠️ Most examples in the documentation will use this configuration to avoid unnecessary `qb` initialization / `imports` / `prints` etc ⚠️
+## Query Builder Initialization
+
+```text
+⚠️ Most examples in the documentation will use this configuration to avoid unnecessary `qb` initialization / `imports` / `prints` etc
+```
 
 Default query builder initialization:
 
@@ -28,6 +32,7 @@ dictConfig({
 qb = get_default_qb()
 ```
 
+## Placeholders / Parameter Styles and Quote mode
 By default `david8` will use [PyFormatParamStyle](https://github.com/d-ganchar/david8/blob/main/david8/param_styles.py) with disabled `quote_mode`. But you can change query _parameter / placeholder style_ or enable `quote_mode` like this:
 
 ```python
