@@ -99,3 +99,49 @@ from david8.predicates import eq_c
 # SELECT * FROM table1 AS t1 LEFT JOIN table2 AS t2 ON (t1.col1 = t2.col1 AND t1.col2 = t2.col2)
 # RIGHT JOIN table3 AS t3 ON (t1.col1 = t3.col3 AND t1.col2 = t3.col3)
 ```
+
+## where()
+
+💡 See [predicates](https://github.com/d-ganchar/david8/wiki/Predicates) before reading
+
+By default `where()` will process conditions using `AND` operator. You can change behavior using [logical_operators.py](https://github.com/d-ganchar/david8/blob/main/david8/logical_operators.py) module:
+
+```python
+from david8.predicates import eq
+from david8.logical_operators import xor, or_
+
+(
+    qb
+    .select('*')
+    .from_table('t')
+    .where(
+        xor(
+            eq('col1', 1),
+            eq('col1', 2),
+            or_(
+                eq('col2', 3),
+                eq('col2', 4),
+            ),
+        ),
+        eq('col3', 5),
+    )
+).get_sql()
+# SELECT * FROM t WHERE (col1 = %(p1)s XOR col1 = %(p2)s XOR (col2 = %(p3)s OR col2 = %(p4)s)) 
+# AND col3 = %(p5)s 
+# {'p1': 1, 'p2': 2, 'p3': 3, 'p4': 4, 'p5': 5}
+
+
+query = qb.select('*').from_table('t')
+user_data = {
+    'col1': 'val1',
+    'col2': None,
+    'col3': 65,
+}
+
+for col, value in user_data.items():
+    if value:
+        query.where(eq(col, value))
+
+query.get_sql()
+# SELECT * FROM t WHERE col1 = %(p1)s AND col3 = %(p2)s {'p1': 'val1', 'p2': 65}
+```
