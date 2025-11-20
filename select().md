@@ -55,3 +55,30 @@ qb.select(
 # [INFO]: WITH alias1 AS (SELECT col1 AS fixed FROM table1), alias2 AS (SELECT col2 AS fixed FROM table2) 
 #  SELECT * FROM table1 UNION ALL SELECT * FROM table2 {}
 ```
+
+## join()
+
+Use `left()`, `right()` and `inner()` from [joins.py](https://github.com/d-ganchar/david8/blob/main/david8/joins.py) module to join tables:
+
+```python
+from david8.joins import left, right, inner
+from david8.predicates import eq_c
+
+(
+    qb
+    .select('*')
+    .from_table('order_contacts', alias='oc')
+    .join(inner().table('order_details').as_('od').using('order_id', 'user_id'))
+).get_sql()
+# SELECT * FROM order_contacts AS oc INNER JOIN order_details AS od USING (order_id, user_id)
+
+(
+    qb
+    .select('*')
+    .from_table('table1', alias='t1')
+    .join(left().table('table2').as_('t2').on(eq_c('t1.col1', 't2.col1'), eq_c('t1.col2', 't2.col2')))
+    .join(right().table('table3').as_('t3').on(eq_c('t1.col1', 't3.col3'), eq_c('t1.col2', 't3.col3')))
+).get_sql()
+# SELECT * FROM table1 AS t1 LEFT JOIN table2 AS t2 ON (t1.col1 = t2.col1 AND t1.col2 = t2.col2)
+# RIGHT JOIN table3 AS t3 ON (t1.col1 = t3.col3 AND t1.col2 = t3.col3)
+```
