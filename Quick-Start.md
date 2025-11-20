@@ -111,7 +111,9 @@ query = (
 )
 
 print(client.execute(query.get_sql(), query.get_parameters()))
-# [INFO]: SELECT database, count() AS tables FROM system.tables WHERE database != %(p1)s GROUP BY database {'p1': 'INFORMATION_SCHEMA'}
+# [INFO]: SELECT database, count() AS tables FROM system.tables
+# WHERE database != %(p1)s GROUP BY database
+# {'p1': 'INFORMATION_SCHEMA'}
 # [('system', 113), ('information_schema', 20)]
 ```
 
@@ -174,7 +176,8 @@ query = (
 with conn.cursor() as cursor:
     cursor.execute(query.get_sql(), query.get_tuple_parameters())
     print(cursor.fetchall())
-# [INFO]: SELECT relkind, count(*) AS obj_counter FROM pg_catalog.pg_class WHERE relkind != %s GROUP BY relkind ORDER BY relkind {'1': 't'}
+# SELECT relkind, count(*) AS obj_counter FROM pg_catalog.pg_class
+# WHERE relkind != %s GROUP BY relkind ORDER BY relkind
 # [('i', 164), ('r', 68), ('v', 141)]
 ```
 
@@ -221,7 +224,9 @@ query = (
 )
 
 print(con.execute(query.get_sql(), query.get_tuple_parameters()).fetchall())
-# [INFO]: SELECT relkind, name, count(*) AS obj_counter FROM pg_catalog.pg_class LEFT JOIN names USING (relkind) WHERE relkind != ? GROUP BY relkind, name ORDER BY relkind {'1': 't'}
+# [INFO]: SELECT relkind, name, count(*) AS obj_counter FROM pg_catalog.pg_class
+# LEFT JOIN names USING (relkind) WHERE relkind != ? GROUP BY relkind, name ORDER BY relkind
+# {'1': 't'}
 # [('i', 'index', 124), ('r', 'ordinary table', 210), ('v', 'view', 46)]
 ```
 
@@ -254,6 +259,8 @@ query = (
 cursor = cnx.cursor()
 cursor.execute(query.get_sql(), query.get_parameters())
 print(cursor.fetchall())
-# [INFO]: SELECT data_type, count(*) AS data_types_without_json FROM information_schema.COLUMNS WHERE data_type != %(p1)s GROUP BY data_type ORDER BY data_types_without_json DESC {'p1': 'json'}
+# [INFO]: SELECT data_type, count(*) AS data_types_without_json FROM information_schema.COLUMNS
+# WHERE data_type != %(p1)s GROUP BY data_type ORDER BY data_types_without_json DESC
+# {'p1': 'json'}n FROM information_schema.COLUMNS WHERE data_type != %(p1)s GROUP BY data_type ORDER BY data_types_without_json DESC {'p1': 'json'}
 # [('varchar', 339), ('bigint', 150), ('int', 104), ('binary', 26), ('enum', 19), ('char', 18), ('longtext', 13), ('datetime', 13), ('float', 9), ('text', 8), ('timestamp', 7), ('set', 6), ('varbinary', 4), ('decimal', 3), ('mediumtext', 2), ('tinyint', 2), ('blob', 1), ('double', 1)]
 ```
