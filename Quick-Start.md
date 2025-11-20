@@ -177,3 +177,50 @@ with conn.cursor() as cursor:
 # [INFO]: SELECT relkind, count(*) AS obj_counter FROM pg_catalog.pg_class WHERE relkind != %s GROUP BY relkind ORDER BY relkind {'1': 't'}
 # [('i', 164), ('r', 68), ('v', 141)]
 ```
+
+## DuckDB
+
+An example of how to merge _PostgreSQL_ data and _local csv_
+
+```bash
+$ pip install duckdb==1.4.2
+# create a csv
+$ echo "relkind,name" > names.csv && echo "r,ordinary table" >> names.csv && echo "i,index" >> names.csv && echo "v,view" >> names.csv
+```
+
+```python
+import duckdb
+from david8.joins import left
+from david8 import get_default_qb
+from david8.predicates import ne
+from david8.functions import count
+from david8.param_styles import QMarkParamStyle
+
+con = duckdb.connect()
+con.execute('INSTALL postgres')
+con.execute('LOAD postgres')
+con.execute("""
+    ATTACH 'host=127.0.0.1 port=5432 user=david8 password=david8 dbname=david8'
+    AS pg
+    (TYPE postgres);
+""")
+
+con.execute("CREATE TABLE names AS SELECT * FROM read_csv('names.csv')")
+qb = get_default_qb(QMarkParamStyle())
+query = (
+    qb.select(
+        'relkind',
+        'name',
+        count('*').as_('obj_counter'),
+    )
+    .from_table('pg_class', db_name='pg_catalog')
+    .join(left().table('names').using('relkind'))
+    .where(ne('relkind', 't'))
+    .group_by('relkind', 'name')
+    .order_by('relkind')
+)
+
+print(con.execute(query.get_sql(), query.get_tuple_parameters()).fetchall())
+# [INFO]: SELECT relkind, name, count(*) AS obj_counter FROM pg_catalog.pg_class LEFT JOIN names USING (relkind) WHERE relkind != ? GROUP BY relkind, name ORDER BY relkind {'1': 't'}
+# [('i', 'index', 124), ('r', 'ordinary table', 210), ('v', 'view', 46)]
+```
