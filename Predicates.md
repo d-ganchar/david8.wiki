@@ -20,7 +20,7 @@ from david8.functions import concat
 # {'p1': 'Aliens', 'p2': 27}
 ```
 
-Predicates with the `_c`(_columns_) suffix are used for column comparison and accept two strings:
+Predicates with the `_c`(_columns_) suffix are used for comparison of 2 columns and accept two strings:
 
 ```python
 from david8.predicates import eq_c
