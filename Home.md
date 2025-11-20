@@ -7,12 +7,6 @@ Current state 💡
 - Documentation in progress
 - Still in `pre-alpha` but probably +- `beta`
 
-Overview:
-- Zero dependencies
-- Zero global objects
-- Automatic collection of SQL parameters / placeholders
-- ClickHouse, PostgreSQL, DuckDB, MySQL support
-
 [SQL query](https://github.com/d-ganchar/david8/blob/main/benchmarks/test_select_benchmarks.py#L1) from benchmarks. Syntax comparison: [pypika](https://github.com/d-ganchar/david8/blob/main/benchmarks/select_pypika.py), [sqlalchemy](https://github.com/d-ganchar/david8/blob/main/benchmarks/select_sqlalchemy.py), [david8](https://github.com/d-ganchar/david8/blob/main/benchmarks/select_david8.py). _pre-alpha_ results:
 
 [![benchmarks.png](https://i.postimg.cc/MH2bxtRY/benchmarks.png)](https://postimg.cc/Q9mWJQfB)
