@@ -41,6 +41,8 @@ qb.select(
 # [INFO]: SELECT 'static-text' AS alias1, %(p1)s AS alias2, col1 AS alias3, %(p2)s, %(p3)s {'p1': 'one', 'p2': 0.5, 'p3': 1}
 ```
 
+See how [predicates](https://github.com/d-ganchar/david8/wiki/Predicates) works
+
 ## union()
 
 ```python
