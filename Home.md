@@ -16,6 +16,6 @@ Overview:
 
 [SQL query](https://github.com/d-ganchar/david8/blob/main/benchmarks/test_select_benchmarks.py#L1) from benchmarks. Syntax comparison: [pypika](https://github.com/d-ganchar/david8/blob/main/benchmarks/select_pypika.py), [sqlalchemy](https://github.com/d-ganchar/david8/blob/main/benchmarks/select_sqlalchemy.py), [david8](https://github.com/d-ganchar/david8/blob/main/benchmarks/select_david8.py). _pre-alpha_ results:
 
-![benchmarks](https://i.ibb.co/fzbQ1qnx/benchmarks.png)
+[![benchmarks.png](https://i.postimg.cc/MH2bxtRY/benchmarks.png)](https://postimg.cc/Q9mWJQfB)
 
 See [QuickStart](https://github.com/d-ganchar/david8/wiki/Quick-Start)
