@@ -4,7 +4,6 @@ I rewrote the interface many times and I might have forgotten or overlooked some
 
 ⚠️ Current state
 
-- Documentation in progress
 - Still in `pre-alpha` but probably +- `beta`
 - Waiting for bug reports
 
