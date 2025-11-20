@@ -34,6 +34,10 @@ qb = get_default_qb()
 By default `david8` will use [PyFormatParamStyle](https://github.com/d-ganchar/david8/blob/main/david8/param_styles.py) with disabled `quote_mode`. But you can change query _parameter / placeholder style_ or enable `quote_mode` like this:
 
 ```python
+from david8 import get_default_qb
+from david8.expressions import param
+from david8.param_styles import *
+
 for _qb in [
     get_default_qb(),
     get_default_qb(is_quote_mode=True),
