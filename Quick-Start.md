@@ -224,3 +224,36 @@ print(con.execute(query.get_sql(), query.get_tuple_parameters()).fetchall())
 # [INFO]: SELECT relkind, name, count(*) AS obj_counter FROM pg_catalog.pg_class LEFT JOIN names USING (relkind) WHERE relkind != ? GROUP BY relkind, name ORDER BY relkind {'1': 't'}
 # [('i', 'index', 124), ('r', 'ordinary table', 210), ('v', 'view', 46)]
 ```
+
+## MySQL
+
+```bash
+$ docker run --name david8_msql -p 3306:3306 -e MYSQL_ROOT_PASSWORD=david8 -e MYSQL_DATABASE=david8 -e MYSQL_USER=david8 -e MYSQL_PASSWORD=david8 -d mysql:8.0
+$ pip install mysql-connector-python==9.5.0
+```
+
+```python
+import mysql.connector
+from david8 import get_default_qb
+from david8.functions import count
+from david8.predicates import ne
+
+cnx = mysql.connector.connect(host='127.0.0.1', port=3306, user='david8', password='david8', database='david8')
+query = (
+    get_default_qb()
+    .select(
+        'data_type',
+        count('*').as_('data_types_without_json'),
+    )
+    .from_table('COLUMNS', db_name='information_schema')
+    .where(ne('data_type', 'json'))
+    .group_by('data_type')
+    .order_by_desc('data_types_without_json')
+)
+
+cursor = cnx.cursor()
+cursor.execute(query.get_sql(), query.get_parameters())
+print(cursor.fetchall())
+# [INFO]: SELECT data_type, count(*) AS data_types_without_json FROM information_schema.COLUMNS WHERE data_type != %(p1)s GROUP BY data_type ORDER BY data_types_without_json DESC {'p1': 'json'}
+# [('varchar', 339), ('bigint', 150), ('int', 104), ('binary', 26), ('enum', 19), ('char', 18), ('longtext', 13), ('datetime', 13), ('float', 9), ('text', 8), ('timestamp', 7), ('set', 6), ('varbinary', 4), ('decimal', 3), ('mediumtext', 2), ('tinyint', 2), ('blob', 1), ('double', 1)]
+```
