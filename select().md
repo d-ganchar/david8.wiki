@@ -7,8 +7,23 @@ query1 = qb.select('col1', 'col2').from_table('table1', 'db2')
 query2 = qb.select('*').from_query(query1)
 query1.get_sql()
 query2.get_sql()
-# [INFO]: SELECT col1, col2 FROM table1 AS db2 {}
-# [INFO]: SELECT * FROM (SELECT col1, col2 FROM table1 AS db2) {}
+# SELECT col1, col2 FROM table1 AS db2 {}
+# SELECT * FROM (SELECT col1, col2 FROM table1 AS db2) {}
+
+data = {
+    'name': True,
+    'last_name': True,
+    'age': None,
+    'nationality': None,
+}
+
+query = qb.select().from_table('users')
+for col, flag in data.items():
+    if flag:
+        query.select(col)
+
+query.get_sql()
+# SELECT name, last_name FROM users {}
 ```
 
 Use `val()`, `col()` and `param()` from [expressions.py](https://github.com/d-ganchar/david8/blob/main/david8/expressions.py) module to put specific expressions into a query. Example:
