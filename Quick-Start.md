@@ -91,7 +91,7 @@ See examples and explanations
 - [select](https://github.com/d-ganchar/david8/wiki/select())
 - [tests](https://github.com/d-ganchar/david8/tree/main/tests)
 
-Below are examples using specific databases and Docker containers
+Below are examples using specific databases and drivers
 
 ## ClickHouse
 
