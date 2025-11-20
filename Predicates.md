@@ -1,3 +1,4 @@
+## Overview
 Use [predicates.py](https://github.com/d-ganchar/david8/blob/main/david8/predicates.py) module to compare _columns, values, parameters or function results_. Basic predicates (_without suffix_) compares a column with SQL parameter / value / expression. Example:
 
 ```python
@@ -57,3 +58,20 @@ from david8.expressions import param, val
 # concat(name, last_name) = concat(name, last_name)
 #  {'p1': 'ridley scott'}
 ```
+
+## Predicates table:
+| python | sql | parameters |
+| :--- | :---: | ---: |
+| `eq('col_name', 'parameter')` | `col_name = %(p1)s` | `{'p1': 'parameter'}` |
+| `le('col_name', 65)` | `col_name <= %(p1)s` | `{'p1': 65}` |
+| `gt('col_name', 7)` | `col_name > %(p1)s` | `{'p1': 7}` |
+| `ge('col_name', 9)` | `SELECT col_name >= %(p1)s` | `{'p1': 9}` |
+| `lt('col_name', 27)` | `SELECT col_name < %(p1)s` | `{'p1': 27}` |
+| `ne('col_name', 'name')` | `col_name != %(p1)s` | `{'p1': 'name'}` |
+| `eq_c('col_name', 'parameter')` | `column1 = column2` |  |
+| `le_c('col_name', 65)` | `column1 <= column2` |  |
+| `gt_c('col_name', 7)` | `column1 > column2` |  |
+| `ge_c('col_name', 9)` | `column1 >= column2` |  |
+| `lt_c('col_name', 27)` | `column1 < column2` |  |
+| `ne_c('col_name', 'name')` | `column1 != column2` |  |
+| `between_c('col_name', '2025-01-01', '2026-01-01')` | `col_name BETWEEN %(p1)s AND %(p2)s` | `{'p1': '2025-01-01', 'p2': '2026-01-01'}` |
