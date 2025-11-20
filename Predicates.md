@@ -74,4 +74,3 @@ from david8.expressions import param, val
 | `ge_c('col_name', 9)` | `column1 >= column2` |  |
 | `lt_c('col_name', 27)` | `column1 < column2` |  |
 | `ne_c('col_name', 'name')` | `column1 != column2` |  |
-| `between_c('col_name', '2025-01-01', '2026-01-01')` | `col_name BETWEEN %(p1)s AND %(p2)s` | `{'p1': '2025-01-01', 'p2': '2026-01-01'}` |
