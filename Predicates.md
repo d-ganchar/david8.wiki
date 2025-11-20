@@ -62,6 +62,7 @@ from david8.expressions import param, val
 ## Predicates table
 | python | sql | parameters |
 | :--- | :---: | ---: |
+| `between('last_visit', '2023-01-01', '2024-01-01')` | `last_visit BETWEEN %(p1)s AND %(p2)s` | see [test](https://github.com/d-ganchar/david8/blob/main/tests/test_predicates.py) `{'p1': '2023-01-01', 'p2': '2024-01-01'}` |
 | `eq('col_name', 'parameter')` | `col_name = %(p1)s` | `{'p1': 'parameter'}` |
 | `le('col_name', 65)` | `col_name <= %(p1)s` | `{'p1': 65}` |
 | `gt('col_name', 7)` | `col_name > %(p1)s` | `{'p1': 7}` |
@@ -74,4 +75,3 @@ from david8.expressions import param, val
 | `ge_c('col_name', 9)` | `column1 >= column2` |  |
 | `lt_c('col_name', 27)` | `column1 < column2` |  |
 | `ne_c('col_name', 'name')` | `column1 != column2` |  |
-| `between('last_visit', '2023-01-01', '2024-01-01')` | `last_visit BETWEEN %(p1)s AND %(p2)s` | see: [test](https://github.com/d-ganchar/david8/blob/main/tests/test_predicates.py), `{'p1': '2023-01-01', 'p2': '2024-01-01'}` |
