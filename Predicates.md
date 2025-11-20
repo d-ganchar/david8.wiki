@@ -69,7 +69,7 @@ from david8.expressions import param, val
 | `ge('col_name', 9)` | `col_name >= %(p1)s` | `{'p1': 9}` |
 | `lt('col_name', 27)` | `col_name < %(p1)s` | `{'p1': 27}` |
 | `ne('col_name', 'name')` | `col_name != %(p1)s` | `{'p1': 'name'}` |
-| `eq_c('column1', 'parameter')` | `column1 = column2` |  |
+| `eq_c('column1', 'column2')` | `column1 = column2` |  |
 | `le_c('column1', 'column2')` | `column1 <= column2` |  |
 | `gt_c('column1', 'column2')` | `column1 > column2` |  |
 | `ge_c('column1', 'column2')` | `column1 >= column2` |  |
