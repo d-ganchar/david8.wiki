@@ -59,7 +59,7 @@ from david8.expressions import param, val
 #  {'p1': 'ridley scott'}
 ```
 
-## Predicates table:
+## Predicates table
 | python | sql | parameters |
 | :--- | :---: | ---: |
 | `eq('col_name', 'parameter')` | `col_name = %(p1)s` | `{'p1': 'parameter'}` |
