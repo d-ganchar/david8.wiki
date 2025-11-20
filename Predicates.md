@@ -65,8 +65,8 @@ from david8.expressions import param, val
 | `eq('col_name', 'parameter')` | `col_name = %(p1)s` | `{'p1': 'parameter'}` |
 | `le('col_name', 65)` | `col_name <= %(p1)s` | `{'p1': 65}` |
 | `gt('col_name', 7)` | `col_name > %(p1)s` | `{'p1': 7}` |
-| `ge('col_name', 9)` | `SELECT col_name >= %(p1)s` | `{'p1': 9}` |
-| `lt('col_name', 27)` | `SELECT col_name < %(p1)s` | `{'p1': 27}` |
+| `ge('col_name', 9)` | `col_name >= %(p1)s` | `{'p1': 9}` |
+| `lt('col_name', 27)` | `col_name < %(p1)s` | `{'p1': 27}` |
 | `ne('col_name', 'name')` | `col_name != %(p1)s` | `{'p1': 'name'}` |
 | `eq_c('col_name', 'parameter')` | `column1 = column2` |  |
 | `le_c('col_name', 65)` | `column1 <= column2` |  |
