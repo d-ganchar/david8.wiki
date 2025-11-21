@@ -274,3 +274,34 @@ print(cursor.fetchall())
 # {'p1': 'json'}
 # [('varchar', 339), ('bigint', 150), ('int', 104), ('binary', 26), ('enum', 19), ('char', 18), ('longtext', 13), ('datetime', 13), ('float', 9), ('text', 8), ('timestamp', 7), ('set', 6), ('varbinary', 4), ('decimal', 3), ('mediumtext', 2), ('tinyint', 2), ('blob', 1), ('double', 1)]
 ```
+
+## SQLite
+
+```python
+import sqlite3
+from david8 import get_default_qb
+from david8.param_styles import QMarkParamStyle
+from david8.predicates import ne
+from david8.functions import count
+
+
+cursor = sqlite3.connect('david8.db').cursor()
+query = (
+    get_default_qb(QMarkParamStyle())
+    .select(
+        'type',
+        count('type').as_('types'),
+    )
+    .from_table('sqlite_master')
+    .where(ne('type', 'view'))
+    .group_by('type')
+)
+
+cursor.execute('DROP TABLE IF EXISTS david8')
+cursor.execute('CREATE TABLE david8 (id INTEGER)')
+cursor.execute(query.get_sql(), query.get_tuple_parameters())
+
+print(cursor.fetchall())
+# [INFO]: SELECT type, count(type) AS types FROM sqlite_master WHERE type != ? GROUP BY type {'1': 'view'}
+# [('table', 1)]
+```
