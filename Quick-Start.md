@@ -87,7 +87,7 @@ for _qb in [
 # [1, 2]
 ```
 
-See examples and explanations
+See examples and how to use
 - [select](https://github.com/d-ganchar/david8/wiki/select())
 - [tests](https://github.com/d-ganchar/david8/tree/main/tests)
 
