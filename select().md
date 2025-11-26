@@ -98,6 +98,20 @@ from david8.predicates import eq_c
 ).get_sql()
 # SELECT * FROM table1 AS t1 LEFT JOIN table2 AS t2 ON (t1.col1 = t2.col1 AND t1.col2 = t2.col2)
 # RIGHT JOIN table3 AS t3 ON (t1.col1 = t3.col3 AND t1.col2 = t3.col3)
+
+# join query example
+(
+    qb
+    .select('*')
+    .from_table('users', 'u')
+    .join(
+        left()
+        .query(qb.select('*').from_table('orders'))
+        .on(eq_c('o.user_id', 'u.id'))
+        .as_('o')
+    )
+).get_sql()
+# SELECT * FROM users AS u LEFT JOIN (SELECT * FROM orders) AS o ON (o.user_id = u.id)
 ```
 
 ## where()
