@@ -166,3 +166,5 @@ See:
 - [Functions](https://github.com/d-ganchar/david8/wiki/Functions)
 - [test_group_by.py](https://github.com/d-ganchar/david8/blob/main/tests/test_group_by.py)
 - [test_order_by.py](https://github.com/d-ganchar/david8/blob/main/tests/test_order_by.py)
+- [test_expressions.py](https://github.com/d-ganchar/david8/blob/main/tests/test_expressions.py)
+- [test_logical_operators.py](https://github.com/d-ganchar/david8/blob/main/tests/test_logical_operators.py)
