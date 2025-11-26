@@ -6,8 +6,9 @@ I rewrote the interface many times and I might have forgotten or overlooked some
 
 - `beta`, waiting for bug reports 
 
-[SQL query](https://github.com/d-ganchar/david8/blob/main/benchmarks/test_select_benchmarks.py#L1) from benchmarks. Syntax comparison: [pypika](https://github.com/d-ganchar/david8/blob/main/benchmarks/select_pypika.py), [sqlalchemy](https://github.com/d-ganchar/david8/blob/main/benchmarks/select_sqlalchemy.py), [david8](https://github.com/d-ganchar/david8/blob/main/benchmarks/select_david8.py). _pre-alpha_ results:
+[SQL query](https://github.com/d-ganchar/david8/blob/main/benchmarks/test_select_benchmarks.py#L1) from _benchmarks_. Syntax comparison: [pypika](https://github.com/d-ganchar/david8/blob/main/benchmarks/select_pypika.py), [sqlalchemy](https://github.com/d-ganchar/david8/blob/main/benchmarks/select_sqlalchemy.py), [david8](https://github.com/d-ganchar/david8/blob/main/benchmarks/select_david8.py). 
+`0.1.0b1` [results](https://github.com/d-ganchar/david8/actions/runs/19715648690/job/56487058970):
 
-[![benchmarks.png](https://i.postimg.cc/MH2bxtRY/benchmarks.png)](https://postimg.cc/Q9mWJQfB)
+[![beta.png](https://i.postimg.cc/52YCvxFN/beta.png)](https://postimg.cc/pmvrMMZg)
 
 See [QuickStart](https://github.com/d-ganchar/david8/wiki/Quick-Start) and [tests](https://github.com/d-ganchar/david8/tree/main/tests)
