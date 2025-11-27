@@ -11,4 +11,4 @@ I rewrote the interface many times and I might have forgotten or overlooked some
 
 [![beta.png](https://i.postimg.cc/52YCvxFN/beta.png)](https://postimg.cc/pmvrMMZg)
 
-See [QuickStart](https://github.com/d-ganchar/david8/wiki/Quick-Start) and [tests](https://github.com/d-ganchar/david8/tree/main/tests)
+See [QuickStart](https://github.com/d-ganchar/david8/wiki/Quick-Start), [tests](https://github.com/d-ganchar/david8/tree/main/tests) and [milestones](https://github.com/d-ganchar/david8/milestones)
