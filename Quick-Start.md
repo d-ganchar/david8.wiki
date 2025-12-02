@@ -88,7 +88,8 @@ for _qb in [
 ```
 
 See examples and how to use
-- [select](https://github.com/d-ganchar/david8/wiki/select())
+- [select()](https://github.com/d-ganchar/david8/wiki/select())
+- [update()](https://github.com/d-ganchar/david8/wiki/update())
 - [tests](https://github.com/d-ganchar/david8/tree/main/tests)
 
 Below are examples using specific databases and drivers
