@@ -101,7 +101,7 @@ $ docker run -d --name david8_clickhouse -p 9000:9000 -e CLICKHOUSE_USER=david8 
 $ pip install clickhouse-driver==0.2.10
 ```
 
-💡 It's better to use [david8_clickhouse](https://github.com/d-ganchar/david8_clickhouse) instead of `get_default_qb()`
+💡 See [david8_clickhouse](https://github.com/d-ganchar/david8_clickhouse)
 
 ```python
 from david8 import get_default_qb
@@ -134,7 +134,7 @@ print(client.execute(query.get_sql(), query.get_parameters()))
 docker run --name david8_postgres -e POSTGRES_PASSWORD=david8 -e POSTGRES_DB=david8 -e POSTGRES_USER=david8 -p 5432:5432 -d postgres:16
 ```
 
-💡 It's better to use [david8_postgresql](https://github.com/d-ganchar/david8_postgresql) instead of `get_default_qb()`
+💡 See [david8_postgresql](https://github.com/d-ganchar/david8_postgresql)
 
 **psycopg2** example(`pip install psycopg2==2.9.11`):
 ```python
