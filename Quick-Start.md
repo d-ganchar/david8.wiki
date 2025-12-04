@@ -92,7 +92,7 @@ for _qb in [
 ```
 
 See examples and how to use
-- [select()](https://github.com/d-ganchar/david8/wiki/select())
+- [SELECT](https://github.com/d-ganchar/david8/wiki/SELECT)
 - [DML](https://github.com/d-ganchar/david8/wiki/DML)
 - [tests](https://github.com/d-ganchar/david8/tree/main/tests)
 
