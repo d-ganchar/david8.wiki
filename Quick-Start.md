@@ -1,5 +1,9 @@
 ## Query Builder Initialization
 
+```bash
+$ pip install david8
+```
+
 ♻️ Most examples in the documentation will use this configuration to avoid unnecessary `qb` initialization / `imports` / `prints` etc
 
 Default query builder initialization:
