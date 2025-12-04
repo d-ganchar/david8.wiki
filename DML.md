@@ -1,4 +1,4 @@
-💡 See: how to use [where()](https://github.com/d-ganchar/david8/wiki/select()#where)
+💡 See: how to use [where()](https://github.com/d-ganchar/david8/wiki/SELECT#where)
 
 ### Update
 
