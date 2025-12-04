@@ -1,6 +1,6 @@
 💡 See: how to use [where()](https://github.com/d-ganchar/david8/wiki/SELECT#where)
 
-### Update
+### UPDATE
 
 ```python
 from david8.expressions import val
@@ -31,7 +31,7 @@ from david8.predicates import eq
 # {'p1': 'new name', 'p2': 27, 'p3': 1, 'p4': ''}
 ```
 
-### Delete
+### DELETE
 
 ```python
 (
@@ -44,7 +44,7 @@ from david8.predicates import eq
 # {'p1': '', 'p2': 1888}
 ```
 
-### Insert
+### INSERT
 
 ```python
 qb.insert().into('table_name').value('col1', 'val1').value('col2', 2).get_sql()
