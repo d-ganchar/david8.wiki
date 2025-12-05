@@ -61,7 +61,7 @@ for _qb in [
 
     # to see logging info and generate query parameters
     query.get_sql()
-    # how to get SELECT parameters
+    # to get Query parameters
     print(query.get_parameters())
     print(query.get_tuple_parameters())
     print(query.get_list_parameters())
