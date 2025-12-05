@@ -95,7 +95,7 @@ for _qb in [
 See examples and how to use
 - [SELECT](https://github.com/d-ganchar/david8/wiki/SELECT)
 - [DML](https://github.com/d-ganchar/david8/wiki/DML)
-- [tests](https://github.com/d-ganchar/david8/tree/main/tests)
+- [test_cast](https://github.com/d-ganchar/david8/blob/main/tests/test_functions.py) and other [tests](https://github.com/d-ganchar/david8/tree/main/tests)
 
 Below are examples using specific databases and drivers
 
