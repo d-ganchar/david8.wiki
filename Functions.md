@@ -4,7 +4,7 @@ Use [functions.py](https://github.com/d-ganchar/david8/blob/main/david8/function
 
 **How to create a custom function**
 
-Let's say we need to create something like `CAST(json_field->>'id' AS INTEGER) > 3`, PostgreSQL expression: extract `id` key from `json field` and compare with an integer value:
+Let's create PostgreSQL expression `CAST(json_field->>'id' AS INTEGER) > 3`: extract `id` key from `json field` and compare with an integer value:
 
 ```python
 from dataclasses import dataclass
