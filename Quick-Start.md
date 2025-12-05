@@ -35,7 +35,7 @@ qb = get_default_qb()
 ```
 
 ## Placeholders / Parameter Styles and Quote mode
-By default `david8` will use [PyFormatParamStyle](https://github.com/d-ganchar/david8/blob/main/david8/param_styles.py) with disabled `quote_mode`. But you can change query _parameter / placeholder style_ or enable `quote_mode` like this:
+By default `david8` will use `PyFormatParamStyle` with disabled `quote_mode`. Use [param_styles.py](https://github.com/d-ganchar/david8/blob/main/david8/param_styles.py) to change query _parameter / placeholder style_ or enable `quote_mode`:
 
 ```python
 from david8 import get_default_qb
@@ -52,7 +52,7 @@ for _qb in [
 ]:
     query = (
         _qb.select(
-            param(1).as_('first_param'),
+            param('one').as_('first_param'),
             param(2).as_('second_param'),
             'column_name'
         )
@@ -62,33 +62,34 @@ for _qb in [
     # to see logging info and generate query parameters
     query.get_sql()
     # to get Query parameters
-    print(query.get_parameters())
+    # print(query.get_parameters()) will return dict from log
     print(query.get_tuple_parameters())
     print(query.get_list_parameters())
-# [INFO]: SELECT %(p1)s AS first_param, %(p2)s AS second_param, column_name FROM table_name {'p1': 1, 'p2': 2}
-# {'p1': 1, 'p2': 2}
-# (1, 2)
-# [1, 2]
-# [INFO]: SELECT %(p1)s AS "first_param", %(p2)s AS "second_param", "column_name" FROM "table_name" {'p1': 1, 'p2': 2}
-# {'p1': 1, 'p2': 2}
-# (1, 2)
-# [1, 2]
-# [INFO]: SELECT ? AS first_param, ? AS second_param, column_name FROM table_name {'1': 1, '2': 2}
-# {'1': 1, '2': 2}
-# (1, 2)
-# [1, 2]
-# [INFO]: SELECT $1 AS first_param, $2 AS second_param, column_name FROM table_name {'1': 1, '2': 2}
-# {'1': 1, '2': 2}
-# (1, 2)
-# [1, 2]
-# [INFO]: SELECT :p1 AS first_param, :p2 AS second_param, column_name FROM table_name {'p1': 1, 'p2': 2}
-# {'p1': 1, 'p2': 2}
-# (1, 2)
-# [1, 2]
-# [INFO]: SELECT %s AS first_param, %s AS second_param, column_name FROM table_name {'1': 1, '2': 2}
-# {'1': 1, '2': 2}
-# (1, 2)
-# [1, 2]
+
+# [INFO]: SELECT %(p1)s AS first_param, %(p2)s AS second_param, column_name FROM table_name
+# {'p1': 'one', 'p2': 2}
+# ('one', 2)
+# ['one', 2]
+# [INFO]: SELECT %(p1)s AS "first_param", %(p2)s AS "second_param", "column_name" FROM "table_name"
+# {'p1': 'one', 'p2': 2}
+# ('one', 2)
+# ['one', 2]
+# [INFO]: SELECT ? AS first_param, ? AS second_param, column_name FROM table_name
+# {'1': 'one', '2': 2}
+# ('one', 2)
+# ['one', 2]
+# [INFO]: SELECT $1 AS first_param, $2 AS second_param, column_name FROM table_name
+# {'1': 'one', '2': 2}
+# ('one', 2)
+# ['one', 2]
+# [INFO]: SELECT :p1 AS first_param, :p2 AS second_param, column_name FROM table_name
+# {'p1': 'one', 'p2': 2}
+# ('one', 2)
+# ['one', 2]
+# [INFO]: SELECT %s AS first_param, %s AS second_param, column_name FROM table_name
+# {'1': 'one', '2': 2}
+# ('one', 2)
+# ['one', 2]
 ```
 
 See examples and how to use
