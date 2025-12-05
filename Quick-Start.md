@@ -229,7 +229,7 @@ async def run():
 asyncio.run(run())
 # [INFO]: SELECT relkind, count(*) AS obj_counter FROM pg_catalog.pg_class WHERE relkind != $1 GROUP BY relkind ORDER BY relkind
 # {'1': b't'}
-<Record relkind=b'i' obj_counter=164>
+# <Record relkind=b'i' obj_counter=164>
 ```
 
 ## DuckDB
