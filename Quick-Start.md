@@ -196,6 +196,42 @@ with conn.cursor() as cursor:
 # [('i', 164), ('r', 68), ('v', 141)]
 ```
 
+**asyncpg** example(`pip install asyncio==4.0.0 asyncpg==0.31.0`):
+
+```python
+from david8.param_styles import NumericParamStyle
+from david8 import get_default_qb
+from david8.predicates import ne
+from david8.functions import count
+import asyncio
+import asyncpg
+
+async def run():
+    conn = await asyncpg.connect(user='david8', password='david8', database='david8', host='127.0.0.1')
+    query = (
+        get_default_qb(NumericParamStyle())
+        .select(
+            'relkind',
+            count('*').as_('obj_counter'),
+        )
+        .from_table('pg_class', db_name='pg_catalog')
+        .where(ne('relkind', "t".encode("utf-8")))
+        .group_by('relkind')
+        .order_by('relkind')
+    )
+
+    values = await conn.fetchrow(
+        query.get_sql(),
+        *query.get_tuple_parameters(),
+    )
+    print(values)
+
+asyncio.run(run())
+# [INFO]: SELECT relkind, count(*) AS obj_counter FROM pg_catalog.pg_class WHERE relkind != $1 GROUP BY relkind ORDER BY relkind
+# {'1': b't'}
+<Record relkind=b'i' obj_counter=164>
+```
+
 ## DuckDB
 
 An example of how to merge _PostgreSQL_ data and _local csv_
