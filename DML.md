@@ -31,6 +31,8 @@ from david8.predicates import eq
 # {'p1': 'new name', 'p2': 27, 'p3': 1, 'p4': ''}
 ```
 
+💡 See [PostgreSQL JSON Functions](https://github.com/d-ganchar/david8_postgresql/wiki#json-functions)
+
 ### DELETE
 
 ```python
