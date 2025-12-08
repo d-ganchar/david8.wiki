@@ -2,5 +2,5 @@
 [![PyPi](https://img.shields.io/pypi/v/david8.svg?logo=pypi&logoColor=FFE200)](https://pypi.org/project/david8/)
 [![Python versions](https://img.shields.io/pypi/pyversions/david8.svg?logo=python&logoColor=81B441)](https://github.com/d-ganchar/david8/blob/main/pyproject.toml)
 [![Total downloads](https://static.pepy.tech/badge/david8)](https://pepy.tech/projects/david8?timeRange=threeMonths&category=version&includeCIDownloads=true&granularity=daily&viewType=line&versions=0.4.0b1%2C0.3.0b1%2C0.2.0b1%2C0.1.0b1)
-[![Monthly downloads](https://img.shields.io/pypi/dm/david8.svg?logo=docusign&logoColor=FFE200?cacheSeconds=86400)](https://pepy.tech/projects/david8?timeRange=threeMonths&category=version&includeCIDownloads=true&granularity=monthly&viewType=line&versions=0.4.0b1%2C0.3.0b1%2C0.2.0b1%2C0.1.0b1)
+[![Monthly downloads](https://img.shields.io/pypi/dm/david8.svg?logo=docusign&logoColor=FFE200?cacheSeconds=3600)](https://pepy.tech/projects/david8?timeRange=threeMonths&category=version&includeCIDownloads=true&granularity=monthly&viewType=line&versions=0.4.0b1%2C0.3.0b1%2C0.2.0b1%2C0.1.0b1)
 [![Code size](https://img.shields.io/github/languages/code-size/d-ganchar/david8.svg?logo=Dropbox&logoColor=ACD2F6)](https://github.com/d-ganchar/david8/tree/master/david8)
