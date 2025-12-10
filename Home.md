@@ -63,10 +63,6 @@ print(query.get_parameters())
 
 ```
 
-⚠️ Current state
-
-- `beta`, waiting for bug reports / features
-
 **IDE-friendly**
 
 [![ide.png](https://i.postimg.cc/HjD6CrBL/ide.png)](https://postimg.cc/H8zwwkGG)
@@ -75,5 +71,9 @@ print(query.get_parameters())
 `0.1.0b1` [results](https://github.com/d-ganchar/david8/actions/runs/19715648690/job/56487058970):
 
 [![beta.png](https://i.postimg.cc/52YCvxFN/beta.png)](https://postimg.cc/pmvrMMZg)
+
+⚠️ Current state
+
+- `beta`, waiting for bug reports / features
 
 See [QuickStart](https://github.com/d-ganchar/david8/wiki/Quick-Start), [tests](https://github.com/d-ganchar/david8/tree/main/tests) and [milestones](https://github.com/d-ganchar/david8/milestones)
