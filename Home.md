@@ -2,9 +2,70 @@ david8 – ~~the next generation Weyland Robot~~ is lightweight Python SQL build
 
 I rewrote the interface many times and I might have forgotten or overlooked something in the design so feel free to open [a bug report / feature request / question](https://github.com/d-ganchar/david8/issues)
 
+To be honest, the project was originally started simply to avoid _template engines_ and patterns like `if something: f"AND {conditions}" else: ""`, `f"{query} UNION …"` inside _scripts_ or _pipelines_. It was also meant to provide a clean way to do things like:
+
+```python
+# somewhere in your data debug script / notebook
+from datetime import datetime, timedelta
+from david8 import get_default_qb
+from david8.expressions import val
+from david8.predicates import lt, gt, eq, between
+
+qb = get_default_qb()
+
+
+class UQueries:
+    @staticmethod
+    def last_active():
+        end = datetime.now()
+        start = end - timedelta(days=3)
+        return (
+            qb
+            .select('*')
+            .from_table('users')
+            .where(
+                between('last_login_day', val(str(start.date())), val(str(end.date()))),
+                eq('status', val('active')),
+            )
+        )
+
+query = (qb
+    .with_(
+        ('group_a', UQueries.last_active().where(lt('age', 18), gt('height', 150))),
+        ('group_b', UQueries.last_active().where(gt('age', 30), gt('height', 170))),
+    )
+    .select('*')
+    .from_table('group_a')
+    .union(qb.select('*').from_table('group_b'))
+ )
+
+
+print(query.get_sql())
+# WITH group_a AS (
+#     SELECT * FROM users
+#      WHERE last_login_day BETWEEN '2025-12-07' AND '2025-12-10'
+#        AND status = 'active'
+#        AND age < %(p1)s
+#        AND height > %(p2)s
+# ),
+# group_b AS (
+#     SELECT * FROM users
+#      WHERE last_login_day BETWEEN '2025-12-07' AND '2025-12-10'
+#        AND status = 'active'
+#        AND age > %(p3)s
+#        AND height > %(p4)s
+# )
+# SELECT * FROM group_a
+#  UNION ALL
+# SELECT * FROM group_b
+print(query.get_parameters())
+# {'p1': 18, 'p2': 150, 'p3': 30, 'p4': 170}
+
+```
+
 ⚠️ Current state
 
-- `beta`, waiting for bug reports 
+- `beta`, waiting for bug reports / features
 
 **IDE-friendly**
 
