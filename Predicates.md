@@ -60,18 +60,118 @@ from david8.expressions import param, val
 ```
 
 ## Predicates table
-| python | sql | parameters |
-| :--- | :---: | ---: |
-| `between('last_visit', '2023-01-01', '2024-01-01')` | `last_visit BETWEEN %(p1)s AND %(p2)s` | see [test](https://github.com/d-ganchar/david8/blob/main/tests/test_where_predicates.py) `{'p1': '2023-01-01', 'p2': '2024-01-01'}` |
-| `eq('col_name', 'parameter')` | `col_name = %(p1)s` | `{'p1': 'parameter'}` |
-| `le('col_name', 65)` | `col_name <= %(p1)s` | `{'p1': 65}` |
-| `gt('col_name', 7)` | `col_name > %(p1)s` | `{'p1': 7}` |
-| `ge('col_name', 9)` | `col_name >= %(p1)s` | `{'p1': 9}` |
-| `lt('col_name', 27)` | `col_name < %(p1)s` | `{'p1': 27}` |
-| `ne('col_name', 'name')` | `col_name != %(p1)s` | `{'p1': 'name'}` |
-| `eq_c('column1', 'column2')` | `column1 = column2` |  |
-| `le_c('column1', 'column2')` | `column1 <= column2` |  |
-| `gt_c('column1', 'column2')` | `column1 > column2` |  |
-| `ge_c('column1', 'column2')` | `column1 >= column2` |  |
-| `lt_c('column1', 'column2')` | `column1 < column2` |  |
-| `ne_c('column1', 'column2')` | `column1 != column2` |  |
+<table>
+  <thead>
+    <tr>
+      <th>python</th>
+      <th>sql</th>
+      <th>parameters</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>between('last_visit', '2023-01-01', '2024-01-01')</code></td>
+      <td><code>last_visit BETWEEN %(p1)s AND %(p2)s</code></td>
+      <td>see <a href="https://github.com/d-ganchar/david8/blob/main/tests/test_where_predicates.py">test</a> <code>{'p1': '2023-01-01', 'p2': '2024-01-01'}</code></td>
+    </tr>
+    <tr>
+      <td><code>eq('col_name', 'parameter')</code></td>
+      <td><code>col_name = %(p1)s</code></td>
+      <td><code>{'p1': 'parameter'}</code></td>
+    </tr>
+    <tr>
+      <td><code>le('col_name', 65)</code></td>
+      <td><code>col_name &lt;= %(p1)s</code></td>
+      <td><code>{'p1': 65}</code></td>
+    </tr>
+    <tr>
+      <td><code>gt('col_name', 7)</code></td>
+      <td><code>col_name &gt; %(p1)s</code></td>
+      <td><code>{'p1': 7}</code></td>
+    </tr>
+    <tr>
+      <td><code>ge('col_name', 9)</code></td>
+      <td><code>col_name &gt;= %(p1)s</code></td>
+      <td><code>{'p1': 9}</code></td>
+    </tr>
+    <tr>
+      <td><code>lt('col_name', 27)</code></td>
+      <td><code>col_name &lt; %(p1)s</code></td>
+      <td><code>{'p1': 27}</code></td>
+    </tr>
+    <tr>
+      <td><code>ne('col_name', 'name')</code></td>
+      <td><code>col_name != %(p1)s</code></td>
+      <td><code>{'p1': 'name'}</code></td>
+    </tr>
+    <tr>
+      <td><code>eq_c('column1', 'column2')</code></td>
+      <td><code>column1 = column2</code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>le_c('column1', 'column2')</code></td>
+      <td><code>column1 &lt;= column2</code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>gt_c('column1', 'column2')</code></td>
+      <td><code>column1 &gt; column2</code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>ge_c('column1', 'column2')</code></td>
+      <td><code>column1 &gt;= column2</code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>lt_c('column1', 'column2')</code></td>
+      <td><code>column1 &lt; column2</code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>ne_c('column1', 'column2')</code></td>
+      <td><code>column1 != column2</code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>ge_e(length('name'), length('last_name'))</code></td>
+      <td><code>length(name) >= length(last_name)</code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>le_e(length('name'), length('last_name'))</code></td>
+      <td><code>length(name) <= length(last_name)</code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>gt_e(length('name'), length('last_name'))</code></td>
+      <td><code>length(name) > length(last_name)</code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>le_e(length('name'), length('last_name'))</code></td>
+      <td><code>length(name) <= length(last_name)</code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>lt_e(length('name'), length('last_name'))</code></td>
+      <td><code>length(name) < length(last_name)</code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><pre><code>eq_e(
+    concat('name', 'last_name'),
+    concat(val('James'), param('Cameron')))</code></pre></td>
+      <td><code>concat(name, last_name) = concat('James', %(p1)s)</code></td>
+      <td><code>{'p1': 'Cameron'}</code></td>
+    </tr>
+        <tr>
+      <td><pre><code>ne_e(
+    concat('name', 'last_name'),
+    concat(val('James'), param('Cameron')))</code></pre></td>
+      <td><code>concat(name, last_name) != concat('James', %(p1)s)</code></td>
+      <td><code>{'p1': 'Cameron'}</code></td>
+    </tr>
+  </tbody>
+</table>
