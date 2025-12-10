@@ -175,3 +175,5 @@ from david8.expressions import param, val
     </tr>
   </tbody>
 </table>
+
+see: [functions](https://github.com/d-ganchar/david8/wiki/Functions)
