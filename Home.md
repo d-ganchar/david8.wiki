@@ -9,6 +9,7 @@ To be honest, the project was originally started simply to avoid _template engin
 from datetime import datetime, timedelta
 from david8 import get_default_qb
 from david8.expressions import val
+from david8.functions import count
 from david8.predicates import lt, gt, eq, between
 
 qb = get_default_qb()
@@ -18,7 +19,7 @@ class UQueries:
     @staticmethod
     def last_active():
         end = datetime.now()
-        start = end - timedelta(days=3)
+        start = end - timedelta(days=10)
         return (
             qb
             .select('*')
@@ -34,9 +35,21 @@ query = (qb
         ('group_a', UQueries.last_active().where(lt('age', 18), gt('height', 150))),
         ('group_b', UQueries.last_active().where(gt('age', 30), gt('height', 170))),
     )
-    .select('*')
-    .from_table('group_a')
-    .union(qb.select('*').from_table('group_b'))
+    .select(
+        count('*').as_('total_users'),
+        'age',
+        'gender',
+        'last_login_day',
+    )
+    .from_query(
+        qb
+        .select('age', 'gender', 'last_login_day')
+        .from_table('group_a')
+        .union(qb.select('age', 'gender', 'last_login_day').from_table('group_b'))
+    )
+    .group_by('age', 'gender', 'last_login_day')
+    .order_by_desc('total_users', 'last_login_day')
+    .limit(10)
  )
 
 
@@ -55,12 +68,27 @@ print(query.get_sql())
 #        AND age > %(p3)s
 #        AND height > %(p4)s
 # )
-# SELECT * FROM group_a
-#  UNION ALL
-# SELECT * FROM group_b
+# SELECT count(*) AS total_users,
+#                    age,
+#                    gender,
+#                    last_login_day
+#   FROM (
+#       SELECT age,
+#              gender,
+#              last_login_day
+#         FROM group_a
+#        UNION ALL
+#       SELECT age, gender, last_login_day
+#         FROM group_b
+#  )
+#   GROUP BY age,
+#            gender,
+#            last_login_day
+#   ORDER BY total_users DESC,
+#            last_login_day DESC
+#   LIMIT 10
 print(query.get_parameters())
 # {'p1': 18, 'p2': 150, 'p3': 30, 'p4': 170}
-
 ```
 
 **IDE-friendly**
