@@ -1,0 +1,170 @@
+### SELECT
+
+By default, the method uses string `args` as column names:
+
+```python
+query1 = qb.select('col1', 'col2').from_table('table1', 'alias', 'db2')
+query2 = qb.select('*').from_query(query1)
+query1.get_sql()
+query2.get_sql()
+# SELECT col1, col2 FROM db2.table1 AS alias
+# SELECT * FROM (SELECT col1, col2 FROM db2.table1 AS alias)
+
+data = {
+    'name': True,
+    'last_name': True,
+    'age': None,
+    'nationality': None,
+}
+
+query = qb.select().from_table('users')
+for col, flag in data.items():
+    if flag:
+        query.select(col)
+
+query.get_sql()
+# SELECT name, last_name FROM users {}
+```
+
+Use `val()`, `col()` and `param()` from [expressions.py](https://github.com/d-ganchar/david8/blob/main/david8/expressions.py) module to put specific expressions into a query. Example:
+
+```python
+from david8.expressions import val, param, col
+
+qb.select(
+    val('static-text').as_('alias1'),
+    param('one').as_('alias2'),
+    col('col1').as_('alias3'),
+    param(0.5),
+    param(1),
+).get_sql()
+# [INFO]: SELECT 'static-text' AS alias1, %(p1)s AS alias2, col1 AS alias3, %(p2)s, %(p3)s {'p1': 'one', 'p2': 0.5, 'p3': 1}
+```
+
+See how [predicates](https://github.com/d-ganchar/david8/wiki/Predicates) works
+
+## UNION
+
+```python
+(
+    qb
+    .select('col1')
+    .from_table('table1')
+    .union(qb.select('col2').from_table('table2'))
+    .union(qb.select('col3').from_table('table3'), all_flag=False)
+).get_sql()
+# [INFO]: SELECT col1 FROM table1 UNION ALL SELECT col2 FROM table2 UNION SELECT col3 FROM table3 {}
+```
+
+## WITH
+
+```python
+(
+    qb
+    .with_(
+        ('alias1', qb.select(col('col1').as_('fixed')).from_table('table1')),
+        ('alias2', qb.select(col('col2').as_('fixed')).from_table('table2')),
+        # ...
+    )
+    .select('*').from_table('table1')
+    .union(qb.select('*').from_table('table2'))
+).get_sql()
+# [INFO]: WITH alias1 AS (SELECT col1 AS fixed FROM table1), alias2 AS (SELECT col2 AS fixed FROM table2) 
+#  SELECT * FROM table1 UNION ALL SELECT * FROM table2 {}
+```
+
+### JOIN
+
+Use `left()`, `right()` and `inner()` from [joins.py](https://github.com/d-ganchar/david8/blob/main/david8/joins.py) module to join tables:
+
+```python
+from david8.joins import left, right, inner
+from david8.predicates import eq_c
+
+(
+    qb
+    .select('*')
+    .from_table('order_contacts', alias='oc')
+    .join(inner().table('order_details').as_('od').using('order_id', 'user_id'))
+).get_sql()
+# SELECT * FROM order_contacts AS oc INNER JOIN order_details AS od USING (order_id, user_id)
+
+(
+    qb
+    .select('*')
+    .from_table('table1', alias='t1')
+    .join(left().table('table2').as_('t2').on(eq_c('t1.col1', 't2.col1'), eq_c('t1.col2', 't2.col2')))
+    .join(right().table('table3').as_('t3').on(eq_c('t1.col1', 't3.col3'), eq_c('t1.col2', 't3.col3')))
+).get_sql()
+# SELECT * FROM table1 AS t1 LEFT JOIN table2 AS t2 ON (t1.col1 = t2.col1 AND t1.col2 = t2.col2)
+# RIGHT JOIN table3 AS t3 ON (t1.col1 = t3.col3 AND t1.col2 = t3.col3)
+
+# join query example
+(
+    qb
+    .select('*')
+    .from_table('users', 'u')
+    .join(
+        left()
+        .query(qb.select('*').from_table('orders'))
+        .on(eq_c('o.user_id', 'u.id'))
+        .as_('o')
+    )
+).get_sql()
+# SELECT * FROM users AS u LEFT JOIN (SELECT * FROM orders) AS o ON (o.user_id = u.id)
+```
+
+### WHERE
+
+💡 See [predicates](https://github.com/d-ganchar/david8/wiki/Predicates) before reading
+
+By default `where()` will process conditions using `AND` operator. You can change behavior using [logical_operators.py](https://github.com/d-ganchar/david8/blob/main/david8/logical_operators.py) module:
+
+```python
+from david8.predicates import eq
+from david8.logical_operators import xor, or_
+
+(
+    qb
+    .select('*')
+    .from_table('t')
+    .where(
+        xor(
+            eq('col1', 1),
+            eq('col1', 2),
+            or_(
+                eq('col2', 3),
+                eq('col2', 4),
+            ),
+        ),
+        eq('col3', 5),
+    )
+).get_sql()
+# SELECT * FROM t WHERE (col1 = %(p1)s XOR col1 = %(p2)s XOR (col2 = %(p3)s OR col2 = %(p4)s)) 
+# AND col3 = %(p5)s 
+# {'p1': 1, 'p2': 2, 'p3': 3, 'p4': 4, 'p5': 5}
+
+
+query = qb.select('*').from_table('t')
+user_data = {
+    'col1': 'val1',
+    'col2': None,
+    'col3': 65,
+}
+
+for col, value in user_data.items():
+    if value:
+        query.where(eq(col, value))
+
+query.get_sql()
+# SELECT * FROM t WHERE col1 = %(p1)s AND col3 = %(p2)s {'p1': 'val1', 'p2': 65}
+```
+
+### etc
+
+See:
+- [Functions](https://github.com/d-ganchar/david8/wiki/Functions)
+- [test_group_by.py](https://github.com/d-ganchar/david8/blob/main/tests/test_group_by.py)
+- [test_order_by.py](https://github.com/d-ganchar/david8/blob/main/tests/test_order_by.py)
+- [test_expressions.py](https://github.com/d-ganchar/david8/blob/main/tests/test_expressions.py)
+- [test_logical_operators.py](https://github.com/d-ganchar/david8/blob/main/tests/test_logical_operators.py)
