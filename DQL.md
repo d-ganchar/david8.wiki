@@ -1,4 +1,4 @@
-### SELECT
+## SELECT
 
 By default, the method uses string `args` as column names:
 
