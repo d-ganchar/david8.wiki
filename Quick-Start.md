@@ -93,7 +93,7 @@ for _qb in [
 ```
 
 See examples and how to use
-- [SELECT](https://github.com/d-ganchar/david8/wiki/SELECT)
+- [DQL](https://github.com/d-ganchar/david8/wiki/DQL)
 - [DML](https://github.com/d-ganchar/david8/wiki/DML)
 - [DDL](https://github.com/d-ganchar/david8/wiki/DDL)
 - [test_cast](https://github.com/d-ganchar/david8/blob/main/tests/test_functions.py) and other [tests](https://github.com/d-ganchar/david8/tree/main/tests)
