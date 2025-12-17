@@ -166,12 +166,29 @@ from david8.expressions import param, val
       <td><code>concat(name, last_name) = concat('James', %(p1)s)</code></td>
       <td><code>{'p1': 'Cameron'}</code></td>
     </tr>
-        <tr>
+    <tr>
       <td><pre><code>ne_e(
     concat('name', 'last_name'),
     concat(val('James'), param('Cameron')))</code></pre></td>
       <td><code>concat(name, last_name) != concat('James', %(p1)s)</code></td>
       <td><code>{'p1': 'Cameron'}</code></td>
+    </tr>
+    <tr>
+      <td><code>in_('status', [1, 2, 3])</code></td>
+      <td><code>status IN (1, 2, 3)</code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>in_('status', [1, 2, 3], True)</code></td>
+      <td><code>status IN (%(p1)s, %(p2)s, %(p3)s)</code></td>
+      <td><code>{'p1': 1, 'p2': 2, 'p3': 3}</code></td>
+    </tr>
+    <tr>
+      <td><pre><code>in_(
+  'new_movie',
+  [lower('movie'), lower(param('Ridley')), lower(val('James'))])</code></pre></td>
+      <td><code>new_movie IN (lower(movie), lower(%(p1)s), lower('James'))</code></td>
+      <td><code>{'p1': 'Ridley'}</code></td>
     </tr>
   </tbody>
 </table>
