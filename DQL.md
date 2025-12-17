@@ -73,7 +73,7 @@ See how [predicates](https://github.com/d-ganchar/david8/wiki/Predicates) works
 #  SELECT * FROM table1 UNION ALL SELECT * FROM table2 {}
 ```
 
-### JOIN
+## JOIN
 
 Use `left()`, `right()` and `inner()` from [joins.py](https://github.com/d-ganchar/david8/blob/main/david8/joins.py) module to join tables:
 
@@ -114,7 +114,7 @@ from david8.predicates import eq_c
 # SELECT * FROM users AS u LEFT JOIN (SELECT * FROM orders) AS o ON (o.user_id = u.id)
 ```
 
-### WHERE
+## WHERE
 
 💡 See [predicates](https://github.com/d-ganchar/david8/wiki/Predicates) before reading
 
@@ -160,7 +160,7 @@ query.get_sql()
 # SELECT * FROM t WHERE col1 = %(p1)s AND col3 = %(p2)s {'p1': 'val1', 'p2': 65}
 ```
 
-### etc
+## etc
 
 See:
 - [Functions](https://github.com/d-ganchar/david8/wiki/Functions)
