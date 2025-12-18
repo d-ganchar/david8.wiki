@@ -119,7 +119,7 @@ from david8.predicates import eq_c
 
 ## WHERE
 
-💡 See [predicates](https://github.com/d-ganchar/david8/wiki/Predicates) before reading
+💡 See [predicates](https://github.com/d-ganchar/david8/wiki/Predicates)
 
 By default `where()` will process conditions using `AND` operator. You can change behavior using [logical_operators.py](https://github.com/d-ganchar/david8/blob/main/david8/logical_operators.py) module:
 
