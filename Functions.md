@@ -34,6 +34,8 @@ class MyParametrizedFunction(MyFunction):
 qb = get_default_qb()
 qb.select(MyFunction('json_field', 'id', 3)).from_table('table').get_sql()
 qb.select(MyParametrizedFunction('json_field', 'id', 3)).from_table('table').get_sql()
-# [INFO]: SELECT CAST(json_field->>'id' AS INTEGER) > 3 FROM table {}
-# [INFO]: SELECT CAST(json_field->>'id' AS INTEGER) > %(p1)s FROM table {'p1': 3}
+# [INFO]: SELECT CAST(json_field->>'id' AS INTEGER) > 3 FROM table
+# {}
+# [INFO]: SELECT CAST(json_field->>'id' AS INTEGER) > %(p1)s FROM table
+# {'p1': 3}
 ```
