@@ -38,7 +38,8 @@ qb.select(
     param(0.5),
     param(1),
 ).get_sql()
-# [INFO]: SELECT 'static-text' AS alias1, %(p1)s AS alias2, col1 AS alias3, %(p2)s, %(p3)s {'p1': 'one', 'p2': 0.5, 'p3': 1}
+# [INFO]: SELECT 'static-text' AS alias1, %(p1)s AS alias2, col1 AS alias3, %(p2)s, %(p3)s
+# {'p1': 'one', 'p2': 0.5, 'p3': 1}
 ```
 
 See how [predicates](https://github.com/d-ganchar/david8/wiki/Predicates) works
@@ -53,7 +54,8 @@ See how [predicates](https://github.com/d-ganchar/david8/wiki/Predicates) works
     .union(qb.select('col2').from_table('table2'))
     .union(qb.select('col3').from_table('table3'), all_flag=False)
 ).get_sql()
-# [INFO]: SELECT col1 FROM table1 UNION ALL SELECT col2 FROM table2 UNION SELECT col3 FROM table3 {}
+# [INFO]: SELECT col1 FROM table1 UNION ALL SELECT col2 FROM table2 UNION SELECT col3 FROM table3
+# {}
 ```
 
 ## WITH
@@ -70,7 +72,8 @@ See how [predicates](https://github.com/d-ganchar/david8/wiki/Predicates) works
     .union(qb.select('*').from_table('table2'))
 ).get_sql()
 # [INFO]: WITH alias1 AS (SELECT col1 AS fixed FROM table1), alias2 AS (SELECT col2 AS fixed FROM table2) 
-#  SELECT * FROM table1 UNION ALL SELECT * FROM table2 {}
+#  SELECT * FROM table1 UNION ALL SELECT * FROM table2
+# {}
 ```
 
 ## JOIN
@@ -157,7 +160,8 @@ for col, value in user_data.items():
         query.where(eq(col, value))
 
 query.get_sql()
-# SELECT * FROM t WHERE col1 = %(p1)s AND col3 = %(p2)s {'p1': 'val1', 'p2': 65}
+# SELECT * FROM t WHERE col1 = %(p1)s AND col3 = %(p2)s
+# {'p1': 'val1', 'p2': 65}
 ```
 
 ## etc
