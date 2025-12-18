@@ -1,5 +1,7 @@
 Use [functions.py](https://github.com/d-ganchar/david8/blob/main/david8/functions.py) module to find base functions, see examples in [test_functions.py](https://github.com/d-ganchar/david8/blob/main/tests/test_functions.py)
 
+💡 See [PostgreSQL](https://github.com/d-ganchar/david8_postgresql/wiki) and [ClickHouse](https://github.com/d-ganchar/david8_clickhouse/wiki) functions
+
 <hr/>
 
 **How to create a custom function**
