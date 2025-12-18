@@ -119,8 +119,6 @@ from david8.predicates import eq_c
 
 ## WHERE
 
-💡 See [predicates](https://github.com/d-ganchar/david8/wiki/Predicates)
-
 By default `where()` will process conditions using `AND` operator. You can change behavior using [logical_operators.py](https://github.com/d-ganchar/david8/blob/main/david8/logical_operators.py) module:
 
 ```python
@@ -163,6 +161,8 @@ query.get_sql()
 # SELECT * FROM t WHERE col1 = %(p1)s AND col3 = %(p2)s
 # {'p1': 'val1', 'p2': 65}
 ```
+
+💡 See [predicates](https://github.com/d-ganchar/david8/wiki/Predicates)
 
 ## etc
 
