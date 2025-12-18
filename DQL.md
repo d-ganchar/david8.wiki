@@ -68,11 +68,11 @@ See how [predicates](https://github.com/d-ganchar/david8/wiki/Predicates) works
         ('alias2', qb.select(col('col2').as_('fixed')).from_table('table2')),
         # ...
     )
-    .select('*').from_table('table1')
-    .union(qb.select('*').from_table('table2'))
+    .select('*').from_table('alias1')
+    .union(qb.select('*').from_table('alias2'))
 ).get_sql()
 # [INFO]: WITH alias1 AS (SELECT col1 AS fixed FROM table1), alias2 AS (SELECT col2 AS fixed FROM table2) 
-#  SELECT * FROM table1 UNION ALL SELECT * FROM table2
+#  SELECT * FROM alias1 UNION ALL SELECT * FROM alias2
 # {}
 ```
 
