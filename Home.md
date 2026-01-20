@@ -2,10 +2,9 @@ david8 – ~~the next generation Weyland Robot~~ is lightweight Python SQL build
 
 I rewrote the interface many times and I might have forgotten or overlooked something in the design so feel free to open [a bug report / feature request / question](https://github.com/d-ganchar/david8/issues)
 
-To be honest, the project was originally started simply to avoid _template engines_ and patterns like `if something: f"AND {conditions}" else: ""`, `f"{query} UNION …"` inside _scripts_ or _pipelines_. It was also meant to provide a clean way to do things like:
+To be honest, the project was originally started simply to avoid _template engines_ and patterns like `if something: f"AND {conditions}" else: ""`, `f"{query} UNION …"` inside _maintenance / research scripts, notebooks_ or _pipelines_. It was also meant to provide a clean way to do things like:
 
 ```python
-# somewhere in your data debug script / notebook
 from datetime import datetime, timedelta
 from david8 import get_default_qb
 from david8.expressions import val
