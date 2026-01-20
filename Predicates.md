@@ -152,7 +152,12 @@ qb.select(eq_c('name', 'last_name').as_('is_the_same')).get_sql()
     <tr>
       <td><pre><code>in_(
   'new_movie',
-  [lower('movie'), lower(param('Ridley')), lower(val('James'))])</code></pre></td>
+  [
+   lower('movie'),
+   lower(param('Ridley')),
+   lower(val('James'))
+  ]
+ )</code></pre></td>
       <td><code>new_movie IN (lower(movie), lower(%(p1)s), lower('James'))</code></td>
       <td><code>{'p1': 'Ridley'}</code></td>
     </tr>
