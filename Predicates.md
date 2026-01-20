@@ -29,36 +29,6 @@ qb.select(eq_c('name', 'last_name').as_('is_the_same')).get_sql()
 # SELECT name = last_name AS is_the_same
 ```
 
-Predicates with the `_e`(_expressions_) suffix are used for SQL expressions comparison:
-
-```python
-from david8.predicates import eq_e
-from david8.functions import concat
-from david8.expressions import param, val
-
-(
-    qb
-    .select(
-        eq_e(
-            concat('name', val('a string')),
-            param('ridley scott'),
-        ).as_('is_ridley_scott'),
-        eq_e(
-            concat('name', 'last_name'),
-            val('second val'),
-        ),
-        eq_e(
-            concat('name', 'last_name'),
-            concat('name', 'last_name'),
-        ),
-    )
-).get_sql()
-# SELECT concat(name, 'a string') = %(p1)s AS is_ridley_scott,
-# concat(name, last_name) = 'second val',
-# concat(name, last_name) = concat(name, last_name)
-#  {'p1': 'ridley scott'}
-```
-
 ## Predicates table
 <table>
   <thead>
@@ -93,6 +63,11 @@ from david8.expressions import param, val
       <td><code>ge('col_name', 9)</code></td>
       <td><code>col_name &gt;= %(p1)s</code></td>
       <td><code>{'p1': 9}</code></td>
+    </tr>
+    <tr>
+      <td><code>ge(length('name'), length('last_name'))</code></td>
+      <td><code>length(name) >= length(last_name)</code></td>
+      <td></td>
     </tr>
     <tr>
       <td><code>lt('col_name', 27)</code></td>
@@ -135,43 +110,34 @@ from david8.expressions import param, val
       <td></td>
     </tr>
     <tr>
-      <td><code>ge_e(length('name'), length('last_name'))</code></td>
-      <td><code>length(name) >= length(last_name)</code></td>
+      <td><code>is_true('is_active')</code></td>
+      <td><code>is_active IS TRUE</code></td>
       <td></td>
     </tr>
     <tr>
-      <td><code>le_e(length('name'), length('last_name'))</code></td>
-      <td><code>length(name) <= length(last_name)</code></td>
+      <td><code>is_not_true('is_active')</code></td>
+      <td><code>is_active IS NOT TRUE</code></td>
       <td></td>
     </tr>
     <tr>
-      <td><code>gt_e(length('name'), length('last_name'))</code></td>
-      <td><code>length(name) > length(last_name)</code></td>
+      <td><code>is_false('is_active')</code></td>
+      <td><code>is_active IS FALSE</code></td>
       <td></td>
     </tr>
     <tr>
-      <td><code>le_e(length('name'), length('last_name'))</code></td>
-      <td><code>length(name) <= length(last_name)</code></td>
+      <td><code>is_not_false('is_active')</code></td>
+      <td><code>is_active IS NOT FALSE</code></td>
       <td></td>
     </tr>
     <tr>
-      <td><code>lt_e(length('name'), length('last_name'))</code></td>
-      <td><code>length(name) < length(last_name)</code></td>
+      <td><code>is_null('is_active')</code></td>
+      <td><code>is_active IS NULL</code></td>
       <td></td>
     </tr>
     <tr>
-      <td><pre><code>eq_e(
-    concat('name', 'last_name'),
-    concat(val('James'), param('Cameron')))</code></pre></td>
-      <td><code>concat(name, last_name) = concat('James', %(p1)s)</code></td>
-      <td><code>{'p1': 'Cameron'}</code></td>
-    </tr>
-    <tr>
-      <td><pre><code>ne_e(
-    concat('name', 'last_name'),
-    concat(val('James'), param('Cameron')))</code></pre></td>
-      <td><code>concat(name, last_name) != concat('James', %(p1)s)</code></td>
-      <td><code>{'p1': 'Cameron'}</code></td>
+      <td><code>is_not_null('is_active')</code></td>
+      <td><code>is_active IS NOT NULL</code></td>
+      <td></td>
     </tr>
     <tr>
       <td><code>in_('status', [1, 2, 3])</code></td>
