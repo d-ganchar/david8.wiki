@@ -41,7 +41,7 @@ query = (qb
         'gender',
         'last_login_day',
     )
-    .from_query(
+    .from_expr(
         qb
         .select('age', 'gender', 'last_login_day')
         .from_table('group_a')
