@@ -236,6 +236,8 @@ asyncio.run(run())
 
 ## DuckDB
 
+💡 See [david8_duckdb](https://github.com/d-ganchar/david8_duckdb)
+
 An example of how to merge _PostgreSQL_ data and _local csv_
 
 ```bash
