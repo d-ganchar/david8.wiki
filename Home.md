@@ -103,4 +103,4 @@ print(query.get_parameters())
 
 - `beta`, waiting for bug reports / features
 
-See [QuickStart](https://github.com/d-ganchar/david8/wiki/Quick-Start), [tests](https://github.com/d-ganchar/david8/tree/main/tests) and [milestones](https://github.com/d-ganchar/david8/milestones)
+See [QuickStart](https://github.com/d-ganchar/david8/wiki/Quick-Start), [tests](https://github.com/d-ganchar/david8/tree/main/tests), [milestones](https://github.com/d-ganchar/david8/milestones) and [releases](https://github.com/d-ganchar/david8/releases)
