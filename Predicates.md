@@ -20,13 +20,19 @@ from david8.functions import concat
 # {'p1': 'Aliens', 'p2': 27}
 ```
 
+Use `col()` expression or predicates with the `_c`(_columns_) suffix to compare columns:
+
 Predicates with the `_c`(_columns_) suffix are used for comparison of 2 columns and accept two strings:
 
 ```python
-from david8.predicates import eq_c
+from david8.predicates import ne, eq_c
+from david8.expressions import col
 
 qb.select(eq_c('name', 'last_name').as_('is_the_same')).get_sql()
 # SELECT name = last_name AS is_the_same
+
+qb.select(ne('column_1', col('column_2')).as_('alias')).get_sql()
+# SELECT column_1 != column_2 AS alias
 ```
 
 ## Predicates table
