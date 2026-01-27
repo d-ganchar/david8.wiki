@@ -1,4 +1,4 @@
-## Query Builder Initialization
+## Install
 
 ```bash
 $ pip install david8
@@ -35,7 +35,10 @@ qb = get_default_qb()
 ```
 
 ## Placeholders / Parameter Styles and Quote mode
-By default `david8` will use `PyFormatParamStyle` with disabled `quote_mode`. Use [param_styles.py](https://github.com/d-ganchar/david8/blob/main/david8/param_styles.py) to change query _parameter / placeholder style_ or enable `quote_mode`:
+By default `david8` will use `PyFormatParamStyle` with disabled `quote_mode`. Use [param_styles.py](https://github.com/d-ganchar/david8/blob/main/david8/param_styles.py) to change query _parameter / placeholder style_ or enable `quote_mode`.
+
+<details>
+  <summary>How to change parameter style or quote mode</summary>
 
 ```python
 from david8 import get_default_qb
@@ -92,11 +95,12 @@ for _qb in [
 # ['one', 2]
 ```
 
-See examples and how to use
+</details>
+
+See how to use
 - [DQL](https://github.com/d-ganchar/david8/wiki/DQL)
 - [DML](https://github.com/d-ganchar/david8/wiki/DML)
 - [DDL](https://github.com/d-ganchar/david8/wiki/DDL)
-- [test_cast](https://github.com/d-ganchar/david8/blob/main/tests/test_functions.py) and other [tests](https://github.com/d-ganchar/david8/tree/main/tests)
 
 Below are examples using specific databases and drivers
 
