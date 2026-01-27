@@ -22,8 +22,6 @@ from david8.functions import concat
 
 Use `col()` expression or predicates with the `_c`(_columns_) suffix to compare columns:
 
-Predicates with the `_c`(_columns_) suffix are used for comparison of 2 columns and accept two strings:
-
 ```python
 from david8.predicates import ne, eq_c
 from david8.expressions import col
