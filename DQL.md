@@ -4,7 +4,7 @@ By default, the method uses string `args` as column names:
 
 ```python
 query1 = qb.select('col1', 'col2').from_table('table1', 'alias', 'db2')
-query2 = qb.select('*').from_query(query1)
+query2 = qb.select('*').from_expr(query1)
 query1.get_sql()
 query2.get_sql()
 # SELECT col1, col2 FROM db2.table1 AS alias
