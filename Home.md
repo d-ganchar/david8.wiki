@@ -1,8 +1,11 @@
-david8 – ~~the next generation Weyland Robot~~ is lightweight Python SQL builder. I initially started this project just for fun, and I really hope it's turning out to be quite decent and visually pleasing.
+### david8
+david8 - ~~the next generation Weyland Robot~~ is lightweight Python SQL builder
 
-I rewrote the interface many times and I might have forgotten or overlooked something in the design so feel free to open [a bug report / feature request / question](https://github.com/d-ganchar/david8/issues)
+- I initially started this project just for fun
+- Feel free to open [a bug report / feature request / question](https://github.com/d-ganchar/david8/issues)
+- ⚠️ Current state: `beta`, but full [(100%) test coverage](https://coveralls.io/github/d-ganchar/david8?branch=master) is in place 🙃
 
-To be honest, the project was originally started simply to avoid _template engines_ and patterns like `if something: f"AND {conditions}" else: ""`, `f"{query} UNION …"` inside _maintenance / research scripts, notebooks_ or _pipelines_. It was also meant to provide a clean way to do things like:
+### Query example:
 
 ```python
 from datetime import datetime, timedelta
@@ -99,8 +102,10 @@ print(query.get_parameters())
 
 [![1-1-0b1.png](https://i.postimg.cc/MpfkxgLd/1-1-0b1.png)](https://postimg.cc/RWmpLp4H)
 
-⚠️ Current state
 
-- `beta`, waiting for bug reports / features
+### Links
 
-See [QuickStart](https://github.com/d-ganchar/david8/wiki/Quick-Start), [tests](https://github.com/d-ganchar/david8/tree/main/tests), [milestones](https://github.com/d-ganchar/david8/milestones) and [releases](https://github.com/d-ganchar/david8/releases)
+- [QuickStart](https://github.com/d-ganchar/david8/wiki/Quick-Start)
+- [Tests](https://github.com/d-ganchar/david8/tree/main/tests)
+- [Milestones](https://github.com/d-ganchar/david8/milestones) 
+- [Releases](https://github.com/d-ganchar/david8/releases)
