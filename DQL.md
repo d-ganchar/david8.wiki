@@ -164,9 +164,27 @@ query.get_sql()
 
 💡 See [predicates](https://github.com/d-ganchar/david8/wiki/Predicates)
 
-## etc
+## CASE
 
-See:
+```python
+from david8.expressions import case
+
+qb.select(
+    case(
+       ('col_name', -1),
+       ('col_name2', -2),
+       else_=1,
+    )
+).get_sql()
+
+# SELECT CASE WHEN col_name THEN %(p1)s WHEN col_name2 THEN %(p2)s ELSE %(p3)s END
+# {'p1': -1, 'p2': -2, 'p3': 1}
+```
+
+See [test_case()](https://github.com/d-ganchar/david8/blob/main/tests/test_expressions.py)
+
+## Examples / links
+
 - [Functions](https://github.com/d-ganchar/david8/wiki/Functions)
 - [test_group_by.py](https://github.com/d-ganchar/david8/blob/main/tests/test_group_by.py)
 - [test_order_by.py](https://github.com/d-ganchar/david8/blob/main/tests/test_order_by.py)
