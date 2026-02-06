@@ -6,7 +6,7 @@ david8 - ~~the next generation Weyland Robot~~ is lightweight Python SQL builder
 - Dialects: [DuckDB](https://github.com/d-ganchar/david8_duckdb/wiki), [ClickHouse](https://github.com/d-ganchar/david8_clickhouse/wiki), [PostgreSQL](https://github.com/d-ganchar/david8_postgresql/wiki)
 - ⚠️ Current state: `beta`, but full [(100%) test coverage](https://coveralls.io/github/d-ganchar/david8?branch=master) is in place 🙃
 
-### Query example:
+### Query example
 
 ```python
 from datetime import datetime, timedelta
