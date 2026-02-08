@@ -1,10 +1,19 @@
-Use [functions.py](https://github.com/d-ganchar/david8/blob/main/david8/functions.py) module to find base functions, see examples in [test_functions.py](https://github.com/d-ganchar/david8/blob/main/tests/test_functions.py)
+Use [functions.py](https://github.com/d-ganchar/david8/blob/main/david8/functions.py) module to find core functions, see [test_functions.py](https://github.com/d-ganchar/david8/blob/main/tests/test_functions.py) for examples
 
 💡 See [PostgreSQL](https://github.com/d-ganchar/david8_postgresql/wiki) and [ClickHouse](https://github.com/d-ganchar/david8_clickhouse/wiki) functions
 
+### CAST example
+
+```python
+from david8.cast_types import integer
+from david8.functions import cast
+
+qb.select(cast('col_name', integer)).get_sql()  # SELECT CAST(col_name AS INTEGER)
+```
+
 <hr/>
 
-**How to create a custom function**
+### Custom function
 
 Let's create PostgreSQL expression `CAST(json_field->>'id' AS INTEGER) > 3`: extract `id` key from `json field` and compare with an integer value:
 
