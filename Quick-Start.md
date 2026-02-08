@@ -36,6 +36,78 @@ qb = get_default_qb()
 ```
 </details>
 
+Use [Filter Object](https://docs.python.org/3/library/logging.html#filter-objects) to format SQL. [sql-formatter](https://pypi.org/project/sql-formatter/) example:
+
+<details>
+  <summary>David8Filter + sql-formatter</summary>
+
+```python
+from logging import Filter, LogRecord
+from logging.config import dictConfig
+from sql_formatter.core import format_sql
+
+from david8 import get_default_qb
+from david8.functions import count
+from david8.joins import left
+from david8.predicates import ne
+
+class David8Filter(Filter):
+    def filter(self, record: LogRecord) -> bool:
+        if record.name.startswith('david8'):
+            record.msg = f'SQL query:\n%s\n\nQuery parameters: %s'
+            record.args = (format_sql(record.args[0]), record.args[1])
+        return True
+
+dictConfig({
+    'version': 1,
+    'formatters': {'standard': {'format': '[%(levelname)s]: %(message)s'}},
+    "filters": {
+        "david8_filter": {
+            "()": "__main__.David8Filter",
+        }
+    },
+    'handlers': {
+        'default': {
+            'level': 'INFO',
+            'formatter': 'standard',
+            'class': 'logging.StreamHandler',
+            'filters': ['david8_filter'],
+            'stream': 'ext://sys.stdout',
+        },
+    },
+    'loggers': {
+        '': {'handlers': ['default'], 'level': 'INFO'},
+        'david8': {'propagate': True},
+    }
+})
+
+query = (
+    get_default_qb()
+    .select(
+        'relkind',
+        'name',
+        count('*').as_('obj_counter'),
+    )
+    .from_table('pg_class', db_name='pg_catalog')
+    .join(left().table('names').using('relkind'))
+    .where(ne('relkind', 't'))
+    .group_by('relkind', 'name')
+    .order_by('relkind')
+).get_sql()
+# [INFO]: SQL query:
+# SELECT relkind,
+#        name,
+#        count(*) as obj_counter
+# FROM pg_catalog.pg_class
+#     LEFT JOIN names using (relkind)
+# WHERE relkind != %(p1)s
+# GROUP BY relkind, name
+# ORDER BY relkind
+# 
+# Query parameters: {'p1': 't'}
+```
+</details>
+
 ## Placeholders / Parameter Styles and Quote mode
 By default `david8` will use `PyFormatParamStyle` with disabled `quote_mode`. Use [param_styles.py](https://github.com/d-ganchar/david8/blob/main/david8/param_styles.py) to change query _parameter / placeholder style_ or enable `quote_mode`.
 
