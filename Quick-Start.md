@@ -319,7 +319,7 @@ asyncio.run(run())
 An example of how to merge _PostgreSQL_ data and _local csv_
 
 ```bash
-$ pip install duckdb==1.4.2
+$ pip install duckdb==1.4.2 david8-duckdb
 # create a csv
 $ echo "relkind,name" > names.csv && echo "r,ordinary table" >> names.csv && echo "i,index" >> names.csv && echo "v,view" >> names.csv
 ```
@@ -327,10 +327,9 @@ $ echo "relkind,name" > names.csv && echo "r,ordinary table" >> names.csv && ech
 ```python
 import duckdb
 from david8.joins import left
-from david8 import get_default_qb
 from david8.predicates import ne
 from david8.functions import count
-from david8.param_styles import QMarkParamStyle
+from david8_duckdb import get_qb
 
 con = duckdb.connect()
 con.execute('INSTALL postgres')
@@ -341,8 +340,16 @@ con.execute("""
     (TYPE postgres);
 """)
 
-con.execute("CREATE TABLE names AS SELECT * FROM read_csv('names.csv')")
-qb = get_default_qb(QMarkParamStyle())
+
+qb = get_qb()
+# CREATE TABLE names AS SELECT * FROM read_csv('names.csv')
+con.execute(
+    qb.create_table_as(
+        qb.select('*').from_csv('names.csv'),
+        'names'
+    ).get_sql()
+)
+
 query = (
     qb.select(
         'relkind',
