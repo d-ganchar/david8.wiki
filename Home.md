@@ -96,6 +96,8 @@ print(query.get_parameters())
 
 **IDE-friendly**
 
+[![Screenshot-2026-06-16-15-23-40.png](https://i.postimg.cc/ncM9mdgM/Screenshot-2026-06-16-15-23-40.png)](https://postimg.cc/8jQCQb1V)
+
 [![ide.png](https://i.postimg.cc/HjD6CrBL/ide.png)](https://postimg.cc/H8zwwkGG)
 
 [SQL query](https://github.com/d-ganchar/david8/blob/main/benchmarks/test_select_benchmarks.py#L1) from _benchmarks_. Syntax comparison: [pypika](https://github.com/d-ganchar/david8/blob/main/benchmarks/select_pypika.py), [sqlalchemy](https://github.com/d-ganchar/david8/blob/main/benchmarks/select_sqlalchemy.py), [david8](https://github.com/d-ganchar/david8/blob/main/benchmarks/select_david8.py). 
