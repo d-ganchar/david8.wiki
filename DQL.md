@@ -183,6 +183,17 @@ qb.select(
 
 See [test_case()](https://github.com/d-ganchar/david8/blob/main/tests/test_expressions.py)
 
+## INTERVAL
+
+```python
+from david8.expressions import interval
+
+interval().year(1).as_('interval_value')`      # SELECT INTERVAL 1 YEAR AS interval_value
+interval(False).year(1).as_('interval_value')  # SELECT INTERVAL '1 YEAR' AS interval_value
+```
+
+See [1.2.0b1](https://github.com/d-ganchar/david8/releases/tag/1.2.0b1)
+
 ## Examples / links
 
 - [Functions](https://github.com/d-ganchar/david8/wiki/Functions)
