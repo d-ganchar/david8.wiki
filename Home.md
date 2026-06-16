@@ -101,9 +101,9 @@ print(query.get_parameters())
 [![ide.png](https://i.postimg.cc/HjD6CrBL/ide.png)](https://postimg.cc/H8zwwkGG)
 
 [SQL query](https://github.com/d-ganchar/david8/blob/main/benchmarks/test_select_benchmarks.py#L1) from _benchmarks_. Syntax comparison: [pypika](https://github.com/d-ganchar/david8/blob/main/benchmarks/select_pypika.py), [sqlalchemy](https://github.com/d-ganchar/david8/blob/main/benchmarks/select_sqlalchemy.py), [david8](https://github.com/d-ganchar/david8/blob/main/benchmarks/select_david8.py). 
-`1.1.0b1` [results](https://github.com/d-ganchar/david8/actions/runs/21712365184/job/62619157416):
+`1.2.0b1` [results](https://github.com/d-ganchar/david8/actions/runs/27608205346/job/81625839492):
 
-[![1-1-0b1.png](https://i.postimg.cc/MpfkxgLd/1-1-0b1.png)](https://postimg.cc/RWmpLp4H)
+[![Screenshot-2026-06-17-01-03-27.png](https://i.postimg.cc/sxC0MZxH/Screenshot-2026-06-17-01-03-27.png)](https://postimg.cc/CBJ4t5jb)
 
 
 ### Links
