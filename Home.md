@@ -109,6 +109,5 @@ print(query.get_parameters())
 ### Links
 
 - [QuickStart](https://github.com/d-ganchar/david8/wiki/Quick-Start)
-- [Tests](https://github.com/d-ganchar/david8/tree/main/tests)
-- [Milestones](https://github.com/d-ganchar/david8/milestones) 
-- [Releases](https://github.com/d-ganchar/david8/releases)
+- [Tests / Examples](https://github.com/d-ganchar/david8/tree/main/tests)
+- [Milestones](https://github.com/d-ganchar/david8/milestones) and [Releases](https://github.com/d-ganchar/david8/releases)
