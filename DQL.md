@@ -257,7 +257,7 @@ SQL:
 SELECT sum(salary) OVER (PARTITION BY nullif(dept, 0) ORDER BY category) AS by_dept
 ```
 
-See [1.3.0b1](https://github.com/d-ganchar/david8/releases/tag/1.3.0b1)
+See [window](https://github.com/d-ganchar/david8/blob/main/tests/test_select.py), [window_fn](https://github.com/d-ganchar/david8/blob/main/tests/test_functions.py) `tests` and [1.3.0b1](https://github.com/d-ganchar/david8/releases/tag/1.3.0b1)
 
 ## Examples / links
 
