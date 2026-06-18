@@ -15,8 +15,10 @@ from david8.functions import concat
     )
 ).get_sql()
 
-# SELECT movie = %(p1)s AS is_aliens, beer = 0.5 AS is_zero_five, age = %(p2)s AS is_27, 
-# full_name = concat(name, ' ', last_name) AS is_the_same
+# SELECT movie = %(p1)s AS is_aliens,
+#        beer = 0.5 AS is_zero_five,
+#        age = %(p2)s AS is_27, 
+#        full_name = concat(name, ' ', last_name) AS is_the_same
 # {'p1': 'Aliens', 'p2': 27}
 ```
 
