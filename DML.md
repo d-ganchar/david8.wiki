@@ -31,7 +31,7 @@ from david8.predicates import eq
 # {'p1': 'new name', 'p2': 27, 'p3': 1, 'p4': ''}
 ```
 
-💡 See [PostgreSQL](https://github.com/d-ganchar/david8_postgresql/wiki) and [ClickHouse](https://github.com/d-ganchar/david8_clickhouse/wiki) functions
+💡 See [PostgreSQL](https://github.com/d-ganchar/david8_postgresql/wiki) and [ClickHouse](https://github.com/d-ganchar/david8_clickhouse/wiki/DQL) functions
 
 ### DELETE
 
