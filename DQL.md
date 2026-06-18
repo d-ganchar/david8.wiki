@@ -194,6 +194,71 @@ interval(False).year(1).as_('interval_value')  # SELECT INTERVAL '1 YEAR' AS int
 
 See [1.2.0b1](https://github.com/d-ganchar/david8/releases/tag/1.2.0b1)
 
+## Window Functions
+
+Aliased windows example:
+
+```python
+from david8 import get_default_qb
+from david8.frames import rows, unbounded_preceding, current_row, unbounded_following
+from david8.expressions import window_spec
+from david8.functions import sum_, null_if
+
+qb = get_default_qb()
+query = (
+    qb
+    .select(
+        'category',
+        'order_date',
+        sum_('revenue').over(
+            order_by=['order_date'],
+            frame_mode=rows(unbounded_preceding(), current_row()),
+            window='w',
+        ).as_('running_revenue'),
+        sum_('revenue').over(
+            order_by=['order_date'],
+            frame_mode=rows(unbounded_preceding(), unbounded_following()),
+            window='w',
+        ).as_('total_revenue'),
+    )
+    .from_table('orders')
+    .window('base', window_spec(partition_by=['category']))
+    .window('w', window_spec(window='base'))
+    .order_by('category', 'order_date')
+)
+```
+
+SQL:
+```sql
+SELECT category,
+       order_date,
+       sum(revenue) OVER (w ORDER BY order_date ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS running_revenue,
+       sum(revenue) OVER (w ORDER BY order_date ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) AS total_revenue
+  FROM orders
+ ORDER BY category, order_date
+WINDOW base AS (PARTITION BY category),
+          w AS (base)
+```
+
+inline window specification:
+
+```python
+query = (
+    qb
+    .select(
+        sum_('salary').over(partition_by=[null_if('dept', 0)], order_by=['category']).as_('by_dept')
+    )
+)
+```
+
+SQL:
+
+```sql
+SELECT sum(salary) OVER (PARTITION BY nullif(dept, 0) ORDER BY category) AS by_dept
+```
+
+See [1.3.0b1](https://github.com/d-ganchar/david8/releases/tag/1.3.0b1)
+
 ## Examples / links
 
 - [Functions](https://github.com/d-ganchar/david8/wiki/Functions)
