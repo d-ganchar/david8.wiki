@@ -263,6 +263,6 @@ See [1.3.0b1](https://github.com/d-ganchar/david8/releases/tag/1.3.0b1)
 
 - [Functions](https://github.com/d-ganchar/david8/wiki/Functions)
 - [test_group_by.py](https://github.com/d-ganchar/david8/blob/main/tests/test_group_by.py)
-- [test_order_by.py](https://github.com/d-ganchar/david8/blob/main/tests/test_order_by.py)
+- [test_order_by.py](https://github.com/d-ganchar/david8/blob/main/tests/test_order_by.py), `order_by_desc()` is [deprecated](https://github.com/d-ganchar/david8/pull/33/changes#diff-2db6e5f9687bf02043de8dbf4ebdc5487eb3cb2d8d3f2e238dff2710e2afcfb4R121) ([#34](https://github.com/d-ganchar/david8/issues/34))
 - [test_expressions.py](https://github.com/d-ganchar/david8/blob/main/tests/test_expressions.py)
 - [test_logical_operators.py](https://github.com/d-ganchar/david8/blob/main/tests/test_logical_operators.py)
