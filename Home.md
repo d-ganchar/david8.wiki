@@ -11,7 +11,7 @@ david8 - ~~the next generation Weyland Robot~~ is lightweight Python SQL builder
 ```python
 from datetime import datetime, timedelta
 from david8 import get_default_qb
-from david8.expressions import val
+from david8.expressions import val, desc
 from david8.functions import count
 from david8.predicates import lt, gt, eq, between
 
@@ -51,7 +51,7 @@ query = (qb
         .union(qb.select('age', 'gender', 'last_login_day').from_table('group_b'))
     )
     .group_by('age', 'gender', 'last_login_day')
-    .order_by_desc('total_users', 'last_login_day')
+    .order_by(desc('total_users', 'last_login_day'))
     .limit(10)
  )
 
