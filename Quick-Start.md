@@ -381,6 +381,7 @@ $ pip install mysql-connector-python==9.5.0
 import mysql.connector
 from david8 import get_default_qb
 from david8.functions import count
+from david8.expressions import desc
 from david8.predicates import ne
 
 cnx = mysql.connector.connect(host='127.0.0.1', port=3306, user='david8', password='david8', database='david8')
@@ -393,7 +394,7 @@ query = (
     .from_table('COLUMNS', db_name='information_schema')
     .where(ne('data_type', 'json'))
     .group_by('data_type')
-    .order_by_desc('data_types_without_json')
+    .order_by(desc('data_types_without_json'))
 )
 
 cursor = cnx.cursor()
