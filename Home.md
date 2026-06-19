@@ -6,6 +6,17 @@ david8 - ~~the next generation Weyland Robot~~ is lightweight Python SQL builder
 - Dialects: [DuckDB](https://github.com/d-ganchar/david8_duckdb/wiki), [ClickHouse](https://github.com/d-ganchar/david8_clickhouse/wiki), [PostgreSQL](https://github.com/d-ganchar/david8_postgresql/wiki)
 - ⚠️ Current state: still `beta`, but full [(100%) test coverage](https://coveralls.io/github/d-ganchar/david8?branch=master). See [Releases](https://github.com/d-ganchar/david8/releases)
 
+**IDE-friendly**
+
+[![Screenshot-2026-06-16-15-23-40.png](https://i.postimg.cc/ncM9mdgM/Screenshot-2026-06-16-15-23-40.png)](https://postimg.cc/8jQCQb1V)
+
+[![ide.png](https://i.postimg.cc/HjD6CrBL/ide.png)](https://postimg.cc/H8zwwkGG)
+
+[SQL query](https://github.com/d-ganchar/david8/blob/main/benchmarks/test_select_benchmarks.py#L1) from _benchmarks_. Syntax comparison: [pypika](https://github.com/d-ganchar/david8/blob/main/benchmarks/select_pypika.py), [sqlalchemy](https://github.com/d-ganchar/david8/blob/main/benchmarks/select_sqlalchemy.py), [david8](https://github.com/d-ganchar/david8/blob/main/benchmarks/select_david8.py). 
+`1.2.0b1` [results](https://github.com/d-ganchar/david8/actions/runs/27608205346/job/81625839492):
+
+[![Screenshot-2026-06-17-01-03-27.png](https://i.postimg.cc/sxC0MZxH/Screenshot-2026-06-17-01-03-27.png)](https://postimg.cc/CBJ4t5jb)
+
 ### Query example
 
 ```python
@@ -93,18 +104,6 @@ print(query.get_sql())
 print(query.get_parameters())
 # {'p1': 18, 'p2': 150, 'p3': 30, 'p4': 170}
 ```
-
-**IDE-friendly**
-
-[![Screenshot-2026-06-16-15-23-40.png](https://i.postimg.cc/ncM9mdgM/Screenshot-2026-06-16-15-23-40.png)](https://postimg.cc/8jQCQb1V)
-
-[![ide.png](https://i.postimg.cc/HjD6CrBL/ide.png)](https://postimg.cc/H8zwwkGG)
-
-[SQL query](https://github.com/d-ganchar/david8/blob/main/benchmarks/test_select_benchmarks.py#L1) from _benchmarks_. Syntax comparison: [pypika](https://github.com/d-ganchar/david8/blob/main/benchmarks/select_pypika.py), [sqlalchemy](https://github.com/d-ganchar/david8/blob/main/benchmarks/select_sqlalchemy.py), [david8](https://github.com/d-ganchar/david8/blob/main/benchmarks/select_david8.py). 
-`1.2.0b1` [results](https://github.com/d-ganchar/david8/actions/runs/27608205346/job/81625839492):
-
-[![Screenshot-2026-06-17-01-03-27.png](https://i.postimg.cc/sxC0MZxH/Screenshot-2026-06-17-01-03-27.png)](https://postimg.cc/CBJ4t5jb)
-
 
 ### Links
 
