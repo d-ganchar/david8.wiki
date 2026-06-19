@@ -1,4 +1,4 @@
-### david8
+### Overview
 david8 - ~~the next generation Weyland Robot~~ is lightweight Python SQL builder
 
 - I initially started this project just for fun
