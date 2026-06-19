@@ -183,6 +183,15 @@ qb.select(
 
 See [test_case()](https://github.com/d-ganchar/david8/blob/main/tests/test_expressions.py)
 
+## CAST
+
+```python
+from david8.cast_types import integer
+from david8.functions import cast
+
+qb.select(cast('col_name', integer)).get_sql()  # SELECT CAST(col_name AS INTEGER)
+```
+
 ## INTERVAL
 
 ```python
@@ -193,6 +202,46 @@ qb.select(interval(False).year(1).as_('interval_value'))  # SELECT INTERVAL '1 Y
 ```
 
 See [1.2.0b1](https://github.com/d-ganchar/david8/releases/tag/1.2.0b1)
+
+## Functions
+
+Use [functions.py](https://github.com/d-ganchar/david8/blob/main/david8/functions.py) module to find core functions, see [test_functions.py](https://github.com/d-ganchar/david8/blob/main/tests/test_functions.py) for examples
+
+**Custom function** example: PostgreSQL expression `CAST(json_field->>'id' AS INTEGER) > 3`: extract `id` key from `json field` and compare with an integer value:
+
+```python
+from dataclasses import dataclass
+from david8 import get_default_qb
+from david8.protocols.dml import FunctionProtocol
+from david8.expressions import param
+
+
+@dataclass(slots=True)
+class MyFunction(FunctionProtocol):
+    col_name: str
+    json_key: str
+    value: int | str
+
+    def get_sql(self, dialect: DialectProtocol) -> str:
+        return f"CAST({dialect.quote_ident(self.col_name)}->>'{self.json_key}' AS INTEGER) > {int(self.value)}"
+
+
+@dataclass(slots=True)
+class MyParametrizedFunction(MyFunction):
+    def get_sql(self, dialect: DialectProtocol) -> str:
+        quoted_col = dialect.quote_ident(self.col_name)
+        parameter = param(self.value).get_sql(dialect)
+        return f"CAST({quoted_col}->>'{self.json_key}' AS INTEGER) > {parameter}"
+
+
+qb = get_default_qb()
+qb.select(MyFunction('json_field', 'id', 3)).from_table('table').get_sql()
+qb.select(MyParametrizedFunction('json_field', 'id', 3)).from_table('table').get_sql()
+# [INFO]: SELECT CAST(json_field->>'id' AS INTEGER) > 3 FROM table
+# {}
+# [INFO]: SELECT CAST(json_field->>'id' AS INTEGER) > %(p1)s FROM table
+# {'p1': 3}
+```
 
 ## Window Functions
 
@@ -269,7 +318,6 @@ See:
 
 ## Examples / links
 
-- [Functions](https://github.com/d-ganchar/david8/wiki/Functions)
 - [test_group_by.py](https://github.com/d-ganchar/david8/blob/main/tests/test_group_by.py)
 - [test_order_by.py](https://github.com/d-ganchar/david8/blob/main/tests/test_order_by.py), `order_by_desc()` is [deprecated](https://github.com/d-ganchar/david8/pull/33/changes#diff-2db6e5f9687bf02043de8dbf4ebdc5487eb3cb2d8d3f2e238dff2710e2afcfb4R121) ([#34](https://github.com/d-ganchar/david8/issues/34))
 - [test_expressions.py](https://github.com/d-ganchar/david8/blob/main/tests/test_expressions.py)
