@@ -259,7 +259,7 @@ SELECT sum(salary) OVER (PARTITION BY nullif(dept, 0) ORDER BY category) AS by_d
 
 See [window](https://github.com/d-ganchar/david8/blob/main/tests/test_select.py), [window_fn](https://github.com/d-ganchar/david8/blob/main/tests/test_functions.py) `tests` and [1.3.0b1](https://github.com/d-ganchar/david8/releases/tag/1.3.0b1)
 
-### Common PostgreSQL / DuckDB functions
+## Common PostgreSQL / DuckDB functions
 
 Introduced in [1.4.0b1](https://github.com/d-ganchar/david8/releases/tag/1.4.0b1)
 
@@ -267,7 +267,7 @@ See:
 - [functions_pg_duck.py](https://github.com/d-ganchar/david8/blob/main/david8/functions_pg_duck.py)
 - [tests](https://github.com/d-ganchar/david8/blob/main/tests/test_functions_pg_duck.py)
 
-### Examples / links
+## Examples / links
 
 - [Functions](https://github.com/d-ganchar/david8/wiki/Functions)
 - [test_group_by.py](https://github.com/d-ganchar/david8/blob/main/tests/test_group_by.py)
