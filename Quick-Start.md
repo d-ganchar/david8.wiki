@@ -1,4 +1,4 @@
-## Install
+## Install and Initialization
 
 ```bash
 $ pip install david8
@@ -6,13 +6,9 @@ $ pip install david8
 
 ♻️ Most examples in the documentation will use this configuration to avoid unnecessary `qb` initialization / `imports` / `prints` etc
 
-<details>
-  <summary>Default query builder initialization</summary>
-
 ```python
 from logging.config import dictConfig
 from david8 import get_default_qb
-
 
 # enable logging
 dictConfig({
@@ -34,7 +30,74 @@ dictConfig({
 
 qb = get_default_qb()
 ```
+
+## Placeholders / Parameter Styles and Quote mode
+By default `david8` will use `PyFormatParamStyle` with disabled `quote_mode`. Use [param_styles.py](https://github.com/d-ganchar/david8/blob/main/david8/param_styles.py) to change query _parameter / placeholder style_ or enable `quote_mode`.
+
+<details>
+  <summary>How to change parameter style or quote mode</summary>
+
+```python
+from david8 import get_default_qb
+from david8.expressions import param
+from david8.param_styles import *
+
+for _qb in [
+    get_default_qb(),
+    get_default_qb(is_quote_mode=True),
+    get_default_qb(QMarkParamStyle()),
+    get_default_qb(NumericParamStyle()),
+    get_default_qb(NamedParamStyle()),
+    get_default_qb(FormatParamStyle()),
+]:
+    query = (
+        _qb.select(
+            param('one').as_('first_param'),
+            param(2).as_('second_param'),
+            'column_name'
+        )
+        .from_table('table_name')
+    )
+
+    # to see logging info and generate query parameters
+    query.get_sql()
+    # to get Query parameters
+    # print(query.get_parameters()) will return dict from log
+    print(query.get_tuple_parameters())
+    print(query.get_list_parameters())
+
+# [INFO]: SELECT %(p1)s AS first_param, %(p2)s AS second_param, column_name FROM table_name
+# {'p1': 'one', 'p2': 2}
+# ('one', 2)
+# ['one', 2]
+# [INFO]: SELECT %(p1)s AS "first_param", %(p2)s AS "second_param", "column_name" FROM "table_name"
+# {'p1': 'one', 'p2': 2}
+# ('one', 2)
+# ['one', 2]
+# [INFO]: SELECT ? AS first_param, ? AS second_param, column_name FROM table_name
+# {'1': 'one', '2': 2}
+# ('one', 2)
+# ['one', 2]
+# [INFO]: SELECT $1 AS first_param, $2 AS second_param, column_name FROM table_name
+# {'1': 'one', '2': 2}
+# ('one', 2)
+# ['one', 2]
+# [INFO]: SELECT :p1 AS first_param, :p2 AS second_param, column_name FROM table_name
+# {'p1': 'one', 'p2': 2}
+# ('one', 2)
+# ['one', 2]
+# [INFO]: SELECT %s AS first_param, %s AS second_param, column_name FROM table_name
+# {'1': 'one', '2': 2}
+# ('one', 2)
+# ['one', 2]
+```
+
 </details>
+
+## How to use
+- [DQL](https://github.com/d-ganchar/david8/wiki/DQL)
+- [DML](https://github.com/d-ganchar/david8/wiki/DML)
+- [DDL](https://github.com/d-ganchar/david8/wiki/DDL)
 
 Use [Filter Object](https://docs.python.org/3/library/logging.html#filter-objects) to format SQL. [sql-formatter](https://pypi.org/project/sql-formatter/) example:
 
@@ -107,74 +170,6 @@ query = (
 # Query parameters: {'p1': 't'}
 ```
 </details>
-
-## Placeholders / Parameter Styles and Quote mode
-By default `david8` will use `PyFormatParamStyle` with disabled `quote_mode`. Use [param_styles.py](https://github.com/d-ganchar/david8/blob/main/david8/param_styles.py) to change query _parameter / placeholder style_ or enable `quote_mode`.
-
-<details>
-  <summary>How to change parameter style or quote mode</summary>
-
-```python
-from david8 import get_default_qb
-from david8.expressions import param
-from david8.param_styles import *
-
-for _qb in [
-    get_default_qb(),
-    get_default_qb(is_quote_mode=True),
-    get_default_qb(QMarkParamStyle()),
-    get_default_qb(NumericParamStyle()),
-    get_default_qb(NamedParamStyle()),
-    get_default_qb(FormatParamStyle()),
-]:
-    query = (
-        _qb.select(
-            param('one').as_('first_param'),
-            param(2).as_('second_param'),
-            'column_name'
-        )
-        .from_table('table_name')
-    )
-
-    # to see logging info and generate query parameters
-    query.get_sql()
-    # to get Query parameters
-    # print(query.get_parameters()) will return dict from log
-    print(query.get_tuple_parameters())
-    print(query.get_list_parameters())
-
-# [INFO]: SELECT %(p1)s AS first_param, %(p2)s AS second_param, column_name FROM table_name
-# {'p1': 'one', 'p2': 2}
-# ('one', 2)
-# ['one', 2]
-# [INFO]: SELECT %(p1)s AS "first_param", %(p2)s AS "second_param", "column_name" FROM "table_name"
-# {'p1': 'one', 'p2': 2}
-# ('one', 2)
-# ['one', 2]
-# [INFO]: SELECT ? AS first_param, ? AS second_param, column_name FROM table_name
-# {'1': 'one', '2': 2}
-# ('one', 2)
-# ['one', 2]
-# [INFO]: SELECT $1 AS first_param, $2 AS second_param, column_name FROM table_name
-# {'1': 'one', '2': 2}
-# ('one', 2)
-# ['one', 2]
-# [INFO]: SELECT :p1 AS first_param, :p2 AS second_param, column_name FROM table_name
-# {'p1': 'one', 'p2': 2}
-# ('one', 2)
-# ['one', 2]
-# [INFO]: SELECT %s AS first_param, %s AS second_param, column_name FROM table_name
-# {'1': 'one', '2': 2}
-# ('one', 2)
-# ['one', 2]
-```
-
-</details>
-
-## How to use
-- [DQL](https://github.com/d-ganchar/david8/wiki/DQL)
-- [DML](https://github.com/d-ganchar/david8/wiki/DML)
-- [DDL](https://github.com/d-ganchar/david8/wiki/DDL)
 
 ## Examples
 
