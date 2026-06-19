@@ -31,7 +31,7 @@ dictConfig({
 qb = get_default_qb()
 ```
 
-## Placeholders / Parameter Styles and Quote mode
+## Placeholders and quote mode
 By default `david8` will use `PyFormatParamStyle` with disabled `quote_mode`. Use [param_styles.py](https://github.com/d-ganchar/david8/blob/main/david8/param_styles.py) to change query _parameter / placeholder style_ or enable `quote_mode`.
 
 <details>
