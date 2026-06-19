@@ -261,6 +261,9 @@ See [window](https://github.com/d-ganchar/david8/blob/main/tests/test_select.py)
 
 ### Common PostgreSQL / DuckDB functions
 
+Introduced in [1.4.0b1](https://github.com/d-ganchar/david8/releases/tag/1.4.0b1)
+
+See:
 - [functions_pg_duck.py](https://github.com/d-ganchar/david8/blob/main/david8/functions_pg_duck.py)
 - [tests](https://github.com/d-ganchar/david8/blob/main/tests/test_functions_pg_duck.py)
 
