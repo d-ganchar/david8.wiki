@@ -169,5 +169,3 @@ qb.select(ne('column_1', col('column_2')).as_('alias')).get_sql()
     </tr>
   </tbody>
 </table>
-
-see: [functions](https://github.com/d-ganchar/david8/wiki/Functions)
