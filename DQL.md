@@ -267,7 +267,7 @@ See:
 - [functions_pg_duck.py](https://github.com/d-ganchar/david8/blob/main/david8/functions_pg_duck.py)
 - [tests](https://github.com/d-ganchar/david8/blob/main/tests/test_functions_pg_duck.py)
 
-## Examples / links
+### Examples / links
 
 - [Functions](https://github.com/d-ganchar/david8/wiki/Functions)
 - [test_group_by.py](https://github.com/d-ganchar/david8/blob/main/tests/test_group_by.py)
