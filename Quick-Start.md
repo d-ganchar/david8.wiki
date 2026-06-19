@@ -4,7 +4,7 @@
 $ pip install david8
 ```
 
-♻️ Most examples in the documentation will use this configuration to avoid unnecessary `qb` initialization / `imports` / `prints` etc
+♻️ Most examples in the documentation will use this configuration to avoid unnecessary `query builder` initialization / `imports` / `prints` etc
 
 ```python
 from logging.config import dictConfig
