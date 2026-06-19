@@ -250,7 +250,7 @@ Aliased windows example:
 ```python
 from david8 import get_default_qb
 from david8.frames import rows, unbounded_preceding, current_row, unbounded_following
-from david8.expressions import window_spec
+from david8.expressions import window_spec, desc
 from david8.functions import sum_, null_if
 
 qb = get_default_qb()
@@ -295,7 +295,10 @@ inline window specification:
 query = (
     qb
     .select(
-        sum_('salary').over(partition_by=[null_if('dept', 0)], order_by=['category']).as_('by_dept')
+        sum_('salary').over(
+            partition_by=[null_if('dept', 0)],
+            order_by=[desc('category')]
+        ).as_('by_dept')
     )
 )
 ```
@@ -303,7 +306,7 @@ query = (
 SQL:
 
 ```sql
-SELECT sum(salary) OVER (PARTITION BY nullif(dept, 0) ORDER BY category) AS by_dept
+SELECT sum(salary) OVER (PARTITION BY nullif(dept, 0) ORDER BY category DESC) AS by_dept
 ```
 
 See [window](https://github.com/d-ganchar/david8/blob/main/tests/test_select.py), [window_fn](https://github.com/d-ganchar/david8/blob/main/tests/test_functions.py) `tests` and [1.3.0b1](https://github.com/d-ganchar/david8/releases/tag/1.3.0b1)
