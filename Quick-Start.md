@@ -171,14 +171,14 @@ for _qb in [
 
 </details>
 
-### How to use
+## How to use
 - [DQL](https://github.com/d-ganchar/david8/wiki/DQL)
 - [DML](https://github.com/d-ganchar/david8/wiki/DML)
 - [DDL](https://github.com/d-ganchar/david8/wiki/DDL)
 
-Below are examples using specific databases and drivers
+## Examples
 
-**ClickHouse**
+### ClickHouse
 
 ```bash
 $ docker run -d --name david8_clickhouse -p 9000:9000 -e CLICKHOUSE_USER=david8 -e CLICKHOUSE_PASSWORD=david8 -d clickhouse/clickhouse-server:25.9.5.21
@@ -212,7 +212,7 @@ print(client.execute(query.get_sql(), query.get_parameters()))
 # [('system', 113), ('information_schema', 20)]
 ```
 
-**PostgreSQL**
+### PostgreSQL
 
 ```bash
 docker run --name david8_postgres -e POSTGRES_PASSWORD=david8 -e POSTGRES_DB=david8 -e POSTGRES_USER=david8 -p 5432:5432 -d postgres:16
@@ -312,7 +312,7 @@ asyncio.run(run())
 # <Record relkind=b'i' obj_counter=164>
 ```
 
-**DuckDB**
+### DuckDB
 
 💡 See [david8_duckdb](https://github.com/d-ganchar/david8_duckdb)
 
@@ -370,7 +370,7 @@ print(con.execute(query.get_sql(), query.get_tuple_parameters()).fetchall())
 # [('i', 'index', 124), ('r', 'ordinary table', 210), ('v', 'view', 46)]
 ```
 
-**MySQL**
+### MySQL
 
 ```bash
 $ docker run --name david8_msql -p 3306:3306 -e MYSQL_ROOT_PASSWORD=david8 -e MYSQL_DATABASE=david8 -e MYSQL_USER=david8 -e MYSQL_PASSWORD=david8 -d mysql:8.0
@@ -406,7 +406,7 @@ print(cursor.fetchall())
 # [('varchar', 339), ('bigint', 150), ('int', 104), ('binary', 26), ('enum', 19), ('char', 18), ('longtext', 13), ('datetime', 13), ('float', 9), ('text', 8), ('timestamp', 7), ('set', 6), ('varbinary', 4), ('decimal', 3), ('mediumtext', 2), ('tinyint', 2), ('blob', 1), ('double', 1)]
 ```
 
-**SQLite**
+### SQLite
 
 ```python
 import sqlite3
