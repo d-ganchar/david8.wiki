@@ -4,8 +4,7 @@ david8 - ~~the next generation Weyland Robot~~ is lightweight Python SQL builder
 - I initially started this project just for fun
 - Feel free to open [a bug report / feature request / question](https://github.com/d-ganchar/david8/issues)
 - Dialects: [DuckDB](https://github.com/d-ganchar/david8_duckdb/wiki), [ClickHouse](https://github.com/d-ganchar/david8_clickhouse/wiki), [PostgreSQL](https://github.com/d-ganchar/david8_postgresql/wiki)
-- ⚠️ Current state: still `beta`, but full [(100%) test coverage](https://coveralls.io/github/d-ganchar/david8?branch=master). The API changes infrequently. Use the [breaking change](https://github.com/d-ganchar/david8/issues?q=is%3Aissue%20state%3Aopen%20label%3A%22breaking%20change%22) label to track backward-incompatible changes across future releases.
-- [Releases](https://github.com/d-ganchar/david8/releases) and [Milestones](https://github.com/d-ganchar/david8/milestones)
+- ⚠️ Current state: still `beta`, but full [(100%) test coverage](https://coveralls.io/github/d-ganchar/david8?branch=master). The API changes infrequently. Use the [breaking change](https://github.com/d-ganchar/david8/issues?q=is%3Aissue%20state%3Aopen%20label%3A%22breaking%20change%22) label to track backward-incompatible changes across future [releases](https://github.com/d-ganchar/david8/releases).
 
 **IDE-friendly**
 
@@ -110,3 +109,4 @@ print(query.get_parameters())
 
 - [QuickStart](https://github.com/d-ganchar/david8/wiki/Quick-Start)
 - [Tests / Examples](https://github.com/d-ganchar/david8/tree/main/tests)
+- [Milestones](https://github.com/d-ganchar/david8/milestones)
