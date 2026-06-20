@@ -31,8 +31,22 @@ from david8.predicates import eq
 # {'p1': 'new name', 'p2': 27, 'p3': 1, 'p4': ''}
 ```
 
-💡 See [PostgreSQL](https://github.com/d-ganchar/david8_postgresql/wiki) and [ClickHouse](https://github.com/d-ganchar/david8_clickhouse/wiki/DQL) functions
+you can use `set_record()` since [1.5.0b1](https://github.com/d-ganchar/david8/milestone/14?closed=1):
 
+```python
+(
+   qb
+   .update()
+   .table('movie')
+   .set_('name', 'aliens')
+   .set_record({'year': 1986, 'killer': 'Ripley'})
+   .set_('cat', 'Jones')
+   .where(eq('movie', '')
+)
+
+# UPDATE movie SET name = %(p1)s, year = %(p2)s, killer = %(p3)s, cat = %(p4)s WHERE movie = %(p5)s'
+# {'p1': 'aliens', 'p2': 1986, 'p3': 'Ripley', 'p4': 'Jones', 'p5': ''}
+```
 ### DELETE
 
 ```python
@@ -48,18 +62,33 @@ from david8.predicates import eq
 
 ### INSERT
 
+Insert a record / dictionary
 ```python
-qb.insert().into('table_name').value('col1', 'val1').value('col2', 2).get_sql()
-# INSERT INTO table_name (col1, col2) VALUES (%(p1)s, %(p2)s)
-# {'p1': 'val1', 'p2': 2}
-
-(
-    qb
-    .insert()
-    .into('movie', 'art')
-    .columns('name', 'year')
-    .from_select(qb.select('name', 'year').from_table('old_movie').where(ne('name', '')))
-).get_sql()
-# INSERT INTO art.movie (name, year) SELECT name, year FROM old_movie WHERE name != %(p1)s
-# {'p1': ''}
+qb.insert().into('movie', 'art').record({'name': 'Aliens', 'year': 1986})
+# INSERT INTO art.movie (name, year) VALUES (%(p1)s, %(p2)s)
+# {'p1': 'Aliens', 'p2': 1986}
 ```
+
+Insert data by column names:
+
+```python
+qb.insert().into('movie', 'art').values(
+    ['name', 'year'],
+    [['Aliens', 1986], ['Prometheus', 2012]],
+)
+# INSERT INTO art.movie (name, year) VALUES (%(p1)s, %(p2)s), (%(p3)s, %(p4)s)
+# {'p1': 'Aliens', 'p2': 1986, 'p3': 'Prometheus', 'p4': 2012}
+```
+
+Insert from SQL expression:
+```python
+qb.insert().into('movie', 'art').columns('name', 'year').from_expr(
+   ['name', 'year'],
+   qb.select('name', 'year').from_table('old_movie').where(eq('name', 'Aliens'))
+)
+
+# INSERT INTO art.movie (name, year) SELECT name, year FROM old_movie WHERE name = %(p1)s',
+# {'p1': 'Aliens'}
+```
+
+:warning: `insert().from_select()`, `insert().value()`, `insert().columns()` are deprecated since [1.5.0b1](https://github.com/d-ganchar/david8/milestone/14?closed=1) ([#44](https://github.com/d-ganchar/david8/issues/44))
