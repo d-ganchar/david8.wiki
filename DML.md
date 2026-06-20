@@ -82,7 +82,7 @@ qb.insert().into('movie', 'art').values(
 
 Insert from SQL expression:
 ```python
-qb.insert().into('movie', 'art').columns('name', 'year').from_expr(
+qb.insert().into('movie', 'art').from_expr(
    ['name', 'year'],
    qb.select('name', 'year').from_table('old_movie').where(eq('name', 'Aliens'))
 )
