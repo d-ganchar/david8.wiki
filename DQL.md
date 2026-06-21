@@ -42,6 +42,34 @@ qb.select(
 # {'p1': 'one', 'p2': 0.5, 'p3': 1}
 ```
 
+## Custom Select
+
+```python
+import dataclasses
+
+from david8.protocols.dialect import DialectProtocol
+from david8.expressions import param as p
+from david8.protocols.sql import ExprProtocol
+from david8 import get_default_qb
+
+
+@dataclasses.dataclass(slots=True)
+class InsertCat(ExprProtocol):
+    cat: str
+    age: int
+
+    def get_sql(self, dialect: DialectProtocol) -> str:
+        cat = p(self.cat).get_sql(dialect)
+        age = p(self.age).get_sql(dialect)
+
+        return f"insert_cat({cat}, {age})"
+
+qb.select(InsertCat('Baksya', 2))
+# SELECT insert_cat(%(p1)s, %(p2)s)
+# {'p1': 'Baksya', 'p2': 2}
+
+```
+
 See how [predicates](https://github.com/d-ganchar/david8/wiki/Predicates) works
 
 ## UNION
