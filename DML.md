@@ -117,7 +117,7 @@ class SelectTotalRevenue(ExprProtocol):
             .from_table('table1')
             .where(between('date', self.start, self.end))
             .group_by('provider')
-            .union((qb
+            .union(qb
                 .select(
                     'provider',
                      sum_('revenue').as_('total_revenue'),
@@ -128,7 +128,7 @@ class SelectTotalRevenue(ExprProtocol):
                     ne('category', 'bug')
                 )
                 .group_by('provider')
-            ))
+            )
             .get_sql(dialect)
         )
 
