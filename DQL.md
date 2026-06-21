@@ -42,7 +42,9 @@ qb.select(
 # {'p1': 'one', 'p2': 0.5, 'p3': 1}
 ```
 
-## Custom Select
+## SELECT Expression
+
+You can easily create a custom `SQL expression`:
 
 ```python
 import dataclasses
