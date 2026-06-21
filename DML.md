@@ -31,7 +31,7 @@ from david8.predicates import eq
 # {'p1': 'new name', 'p2': 27, 'p3': 1, 'p4': ''}
 ```
 
-you can use `set_record()` since [1.5.0b1](https://github.com/d-ganchar/david8/milestone/14?closed=1):
+you can use `set_record()` since [1.5.0b1](https://github.com/d-ganchar/david8/releases/tag/1.5.0b1):
 
 ```python
 (
@@ -91,4 +91,4 @@ qb.insert().into('movie', 'art').from_expr(
 # {'p1': 'Aliens'}
 ```
 
-:warning: `insert().from_select()`, `insert().value()`, `insert().columns()` are deprecated since [1.5.0b1](https://github.com/d-ganchar/david8/milestone/14?closed=1) ([#44](https://github.com/d-ganchar/david8/issues/44))
+:warning: `insert().from_select()`, `insert().value()`, `insert().columns()` are deprecated since [1.5.0b1](https://github.com/d-ganchar/david8/releases/tag/1.5.0b1) ([#44](https://github.com/d-ganchar/david8/issues/44))
