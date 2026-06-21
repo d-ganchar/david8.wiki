@@ -119,8 +119,8 @@ class SelectTotalRevenue(ExprProtocol):
             .group_by('provider')
             .union((qb
                 .select(
-                'provider',
-                sum_('revenue').as_('total_revenue'),
+                    'provider',
+                     sum_('revenue').as_('total_revenue'),
                 )
                 .from_table('table2')
                 .where(
