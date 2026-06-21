@@ -26,12 +26,12 @@ Use `col()` expression or predicates with the `_c`(_columns_) suffix to compare 
 
 ```python
 from david8.predicates import ne, eq_c
-from david8.expressions import col
+from david8.expressions import col as c
 
 qb.select(eq_c('name', 'last_name').as_('is_the_same')).get_sql()
 # SELECT name = last_name AS is_the_same
 
-qb.select(ne('column_1', col('column_2')).as_('alias')).get_sql()
+qb.select(ne('column_1', c('column_2')).as_('alias')).get_sql()
 # SELECT column_1 != column_2 AS alias
 ```
 
