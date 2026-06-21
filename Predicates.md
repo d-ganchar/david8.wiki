@@ -3,14 +3,14 @@ Use [predicates.py](https://github.com/d-ganchar/david8/blob/main/david8/predica
 
 ```python
 from david8.predicates import eq
-from david8.expressions import val
+from david8.expressions import val as v, param as p
 from david8.functions import concat
 
 (
     qb.select(
         eq('movie', 'Aliens').as_('is_aliens'),
-        eq('beer', val(0.5)).as_('is_zero_five'),
-        eq('age', param(27)).as_('is_27'),
+        eq('beer', v(0.5)).as_('is_zero_five'),
+        eq('age', p(27)).as_('is_27'),
         eq('full_name', concat('name', val(' '), 'last_name')).as_('is_the_same'),
     )
 ).get_sql()
