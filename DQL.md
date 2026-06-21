@@ -29,14 +29,14 @@ query.get_sql()
 Use `val()`, `col()` and `param()` from [expressions.py](https://github.com/d-ganchar/david8/blob/main/david8/expressions.py) module to put specific expressions into a query. Example:
 
 ```python
-from david8.expressions import val, param, col
+from david8.expressions import val as v, param as p, col as c
 
 qb.select(
-    val('static-text').as_('alias1'),
-    param('one').as_('alias2'),
-    col('col1').as_('alias3'),
-    param(0.5),
-    param(1),
+    v('static-text').as_('alias1'),
+    p('one').as_('alias2'),
+    c('col1').as_('alias3'),
+    p(0.5),
+    p(1),
 ).get_sql()
 # [INFO]: SELECT 'static-text' AS alias1, %(p1)s AS alias2, col1 AS alias3, %(p2)s, %(p3)s
 # {'p1': 'one', 'p2': 0.5, 'p3': 1}
