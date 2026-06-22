@@ -225,8 +225,24 @@ qb.select(cast('col_name', integer)).get_sql()  # SELECT CAST(col_name AS INTEGE
 ```python
 from david8.expressions import interval
 
-qb.select(interval().year(1).as_('interval_value'))       # SELECT INTERVAL 1 YEAR AS interval_value
-qb.select(interval(False).year(1).as_('interval_value'))  # SELECT INTERVAL '1 YEAR' AS interval_value
+qb.select(
+   interval().year(2020),
+   interval()
+      .year(2026)
+      .quarter(2)
+      .month(3)
+      .week(4)
+      .day(5)
+      .hour(6)
+      .minute(7)
+      .second(8)
+      .as_('interval_expr'),
+   # interval as string
+   interval(False).week(1).as_('week_value')
+).get_sql()
+# SELECT INTERVAL 2020 YEAR,
+#        INTERVAL 2026 YEAR 2 QUARTER 3 MONTH 4 WEEK 5 DAY 6 HOUR 7 MINUTE 8 SECOND AS interval_expr,
+         INTERVAL '1 WEEK' AS week_value
 ```
 
 See [1.2.0b1](https://github.com/d-ganchar/david8/releases/tag/1.2.0b1)
@@ -303,7 +319,7 @@ qb.select(MyParametrizedFunction('json_field', 'id', 3)).from_table('table').get
 # {'p1': 3}
 ```
 
-## Window Functions
+## WINDOW Functions
 
 Aliased windows example:
 
@@ -370,6 +386,33 @@ SELECT sum(salary) OVER (PARTITION BY nullif(dept, 0) ORDER BY category DESC) AS
 ```
 
 See [window](https://github.com/d-ganchar/david8/blob/main/tests/test_select.py), [window_fn](https://github.com/d-ganchar/david8/blob/main/tests/test_functions.py) `tests` and [1.3.0b1](https://github.com/d-ganchar/david8/releases/tag/1.3.0b1)
+
+## FILTER
+
+Since [1.6.0b1](https://github.com/d-ganchar/david8/releases/tag/1.6.0b1)
+
+```python
+from david8.functions import var_pop, min_
+from david8.predicates import eq
+
+query = (
+    qb
+    .select(
+        var_pop('salary')
+            .filter(eq('status', 'ok'))
+            .over(partition_by=['dept'], order_by=['date'])
+            .as_('alias1'),
+        min_('salary')
+            .filter(eq('status', 'ok'))
+            .over(partition_by=['dept'], order_by=['date'])
+            .as_('alias2'),
+    )
+).get_sql()
+
+# SELECT var_pop(salary) FILTER (status = %(p1)s) OVER (PARTITION BY dept ORDER BY date) AS alias1,
+#        min(salary) FILTER (status = %(p2)s) OVER (PARTITION BY dept ORDER BY date) AS alias2
+# {'p1': 'ok', 'p2': 'ok'}
+```
 
 ## Examples / links
 
