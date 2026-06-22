@@ -132,12 +132,12 @@ class SelectTotalRevenue(ExprProtocol):
             .get_sql(dialect)
         )
 
-qb.insert().from_expr(
+qb.insert().into('total_revenue').from_expr(
     ['provider_name', 'total_revenue'],
     SelectTotalRevenue('2026-01-01', '2026-12-31')
 ).get_sql()
 
-# INSERT INTO (provider_name, total_revenue)
+# INSERT INTO total_revenue (provider_name, total_revenue)
 # SELECT provider, sum(revenue) AS total_revenue
 #   FROM table1
 #  WHERE date BETWEEN %(p1)s AND %(p2)s
