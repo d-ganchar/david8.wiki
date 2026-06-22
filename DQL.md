@@ -242,7 +242,7 @@ qb.select(
 ).get_sql()
 # SELECT INTERVAL 2020 YEAR,
 #        INTERVAL 2026 YEAR 2 QUARTER 3 MONTH 4 WEEK 5 DAY 6 HOUR 7 MINUTE 8 SECOND AS interval_expr,
-         INTERVAL '1 WEEK' AS week_value
+#        INTERVAL '1 WEEK' AS week_value
 ```
 
 See [1.2.0b1](https://github.com/d-ganchar/david8/releases/tag/1.2.0b1)
