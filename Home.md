@@ -20,7 +20,7 @@ david8 - ~~the next generation Weyland Robot~~ is lightweight Python SQL builder
 | Package | Size |
 | -------- | ------- |
 | david8 | [![david8 code size](https://img.shields.io/github/languages/code-size/d-ganchar/david8.svg?color=green)](https://github.com/d-ganchar/david8/tree/master/david8) |
-| pypika | [![pypika code size](https://img.shields.io/github/languages/code-size/kayak/pypika.svg?color=yellow)](https://github.com/kayak/pypika) |
+| pypika | [![pypika code size](https://img.shields.io/github/languages/code-size/kayak/pypika.svg?color=yellow)](https://github.com/kayak/pypika/tree/master/pypika) |
 
 ### Query example
 
