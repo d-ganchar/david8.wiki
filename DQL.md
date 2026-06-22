@@ -233,7 +233,61 @@ See [1.2.0b1](https://github.com/d-ganchar/david8/releases/tag/1.2.0b1)
 
 ## Functions
 
-Use [functions.py](https://github.com/d-ganchar/david8/blob/main/david8/functions.py) module to find core functions, see [test_functions.py](https://github.com/d-ganchar/david8/blob/main/tests/test_functions.py) for examples
+Use [functions.py](https://github.com/d-ganchar/david8/blob/main/david8/functions.py) module to find core functions, see [test_functions.py](https://github.com/d-ganchar/david8/blob/main/tests/test_functions.py), example:
+
+```python
+from david8.expressions import val as v, param as p, desc
+from david8.frames import unbounded_preceding, rows
+from david8.functions import (
+    avg,
+    concat,
+    count,
+    null_if,
+    regr_avgx,
+    stddev_pop,
+    trim,
+)
+from david8.predicates import eq
+
+query = (
+    qb
+    .select(
+        count('name').as_('total_counter'),
+        count('name', True).as_('distinct_total_counter'),
+        concat(
+            'column1',
+            v('val1'),
+            p('param1'),
+            1,
+            1.5
+        ).as_('concat_val'),
+        trim('column2'),
+        null_if('column3', 0.9).as_('null_val'),
+        avg('column4').over(
+            partition_by=['column5'],
+            order_by=[desc('column6', 'column7')],
+            frame_mode=rows(unbounded_preceding())
+        ).as_('by_dept'),
+        regr_avgx('column8', 'column9')
+            .over(partition_by=['column10'], order_by=['column11'])
+            .as_('regr_avgx_val'),
+        stddev_pop('column12')
+            .filter(eq('column13', 'ok'))
+            .over(partition_by=['column14'], order_by=['column15'])
+            .as_('stddev_pop_val'),
+    )
+).get_sql()
+
+# SELECT count(name) AS total_counter,
+#        count(DISTINCT name) AS distinct_total_counter,
+#        concat(column1, 'val1', %(p1)s, '1', '1.5') AS concat_val,
+#        trim(column2),
+#        nullif(column3, 0.9) AS null_val,
+#        avg(column4) OVER (PARTITION BY column5 ORDER BY column6 DESC, column7 DESC ROWS UNBOUNDED PRECEDING) AS by_dept,
+#        regr_avgx(column8, column9) OVER (PARTITION BY column10 ORDER BY column11) AS regr_avgx_val,
+#        stddev_pop(column12) FILTER (column13 = %(p2)s) OVER (PARTITION BY column14 ORDER BY column15) AS stddev_pop_val
+# {'p1': 'param1', 'p2': 'ok'}
+```
 
 **Custom function** example: PostgreSQL expression `CAST(json_field->>'id' AS INTEGER) > 3`: extract `id` key from `json field` and compare with an integer value:
 
