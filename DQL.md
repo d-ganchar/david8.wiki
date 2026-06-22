@@ -23,7 +23,7 @@ for col, flag in data.items():
         query.select(col)
 
 query.get_sql()
-# SELECT name, last_name FROM users {}
+# SELECT name, last_name FROM users
 ```
 
 Use `val()`, `col()` and `param()` from [expressions.py](https://github.com/d-ganchar/david8/blob/main/david8/expressions.py) module to put specific expressions into a query. Example:
