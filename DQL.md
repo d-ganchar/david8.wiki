@@ -280,7 +280,8 @@ query = (
 # SELECT count(name) AS total_counter,
 #        count(DISTINCT name) AS distinct_total_counter,
 #        concat(column1, 'val1', %(p1)s, '1', '1.5') AS concat_val,
-#        trim(column2), nullif(column3, 0.9) AS null_val
+#        trim(column2),
+#        nullif(column3, 0.9) AS null_val
 # {'p1': 'param1'}
 ```
 
