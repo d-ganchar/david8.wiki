@@ -110,3 +110,20 @@ print(query.get_parameters())
 - [QuickStart](https://github.com/d-ganchar/david8/wiki/Quick-Start)
 - [Tests / Examples](https://github.com/d-ganchar/david8/tree/main/tests)
 - [Milestones](https://github.com/d-ganchar/david8/milestones)
+
+### Package Structure
+
+```bash
+├── core                 # core logic and dialects API
+├── functions_pg_duck.py # Deprecated since 1.6.0b1, will be removed in 0.1.0. Use functions.py
+# public API
+├── cast_types.py        # common types: text, varchar
+├── expressions.py       # or_(), and_(), xor()
+├── frames.py            # window modes and frames: ROWS, RANGE, CURRENT ROW
+├── functions.py         # common functions: lower(), avg(), rank()
+├── joins.py             # common join types: left(), right()
+├── logical_operators.py # or_(), and_(), xor()
+├── param_styles.py      # QMark, Numeric, PyFormat etc
+├── predicates.py        # eq(), ne(), between() etc
+└── protocols
+```
