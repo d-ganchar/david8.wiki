@@ -52,8 +52,6 @@ import dataclasses
 from david8.protocols.dialect import DialectProtocol
 from david8.expressions import param as p
 from david8.protocols.sql import ExprProtocol
-from david8 import get_default_qb
-
 
 @dataclasses.dataclass(slots=True)
 class InsertCat(ExprProtocol):
@@ -244,7 +242,6 @@ from dataclasses import dataclass
 from david8 import get_default_qb
 from david8.protocols.dml import FunctionProtocol
 from david8.expressions import param
-
 
 @dataclass(slots=True)
 class MyFunction(FunctionProtocol):
