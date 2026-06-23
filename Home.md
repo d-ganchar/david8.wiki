@@ -12,6 +12,8 @@ david8 - ~~the next generation Weyland Robot~~ is lightweight Python SQL builder
 
 [![ide.png](https://i.postimg.cc/HjD6CrBL/ide.png)](https://postimg.cc/H8zwwkGG)
 
+### Comparison
+
 [SQL query](https://github.com/d-ganchar/david8/blob/main/benchmarks/test_select_benchmarks.py#L1) from _benchmarks_. Syntax comparison: [pypika](https://github.com/d-ganchar/david8/blob/main/benchmarks/select_pypika.py), [sqlalchemy](https://github.com/d-ganchar/david8/blob/main/benchmarks/select_sqlalchemy.py), [david8](https://github.com/d-ganchar/david8/blob/main/benchmarks/select_david8.py). 
 `1.2.0b1` [results](https://github.com/d-ganchar/david8/actions/runs/27608205346/job/81625839492):
 
@@ -34,7 +36,7 @@ from david8.predicates import lt, gt, eq, between
 qb = get_default_qb()
 
 
-class UQueries:
+class Users:
     @staticmethod
     def last_active():
         end = datetime.now()
@@ -51,8 +53,8 @@ class UQueries:
 
 query = (qb
     .with_(
-        ('group_a', UQueries.last_active().where(lt('age', 18), gt('height', 150))),
-        ('group_b', UQueries.last_active().where(gt('age', 30), gt('height', 170))),
+        ('group_a', Users.last_active().where(lt('age', 18), gt('height', 150))),
+        ('group_b', Users.last_active().where(gt('age', 30), gt('height', 170))),
     )
     .select(
         count('*').as_('total_users'),
