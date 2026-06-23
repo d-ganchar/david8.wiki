@@ -19,10 +19,10 @@ david8 - ~~the next generation Weyland Robot~~ is lightweight Python SQL builder
 
 [![Screenshot-2026-06-17-01-03-27.png](https://i.postimg.cc/sxC0MZxH/Screenshot-2026-06-17-01-03-27.png)](https://postimg.cc/CBJ4t5jb)
 
-| Package | Size | Versions |
-| ------- | ---- | -------- |
-| david8 | [![david8 code size](https://img.shields.io/github/languages/code-size/d-ganchar/david8.svg?color=green)](https://github.com/d-ganchar/david8/tree/master/david8) | [![Python versions](https://img.shields.io/pypi/pyversions/david8.svg?logo=python&logoColor=81B441)](https://pypi.org/project/david8/) |
-| pypika | [![pypika code size](https://img.shields.io/github/languages/code-size/kayak/pypika.svg?color=yellow)](https://github.com/kayak/pypika/tree/master/pypika) | [![Python versions](https://img.shields.io/pypi/pyversions/pypika.svg?logo=python&logoColor=81B441)](https://pypi.org/project/PyPika/) |
+| Package | Size | Commits | Versions |
+| ------- | ---- | ------- | -------- |
+| david8 | ![david8 code size](https://img.shields.io/github/languages/code-size/d-ganchar/david8.svg?color=green) | ![Commits](https://img.shields.io/github/commit-activity/y/d-ganchar/david8) | ![Python versions](https://img.shields.io/pypi/pyversions/david8.svg?logo=python&logoColor=81B441) |
+| pypika | ![pypika code size](https://img.shields.io/github/languages/code-size/kayak/pypika.svg?color=yellow) | ![Commits](https://img.shields.io/github/commit-activity/y/kayak/pypika) | ![Python versions](https://img.shields.io/pypi/pyversions/pypika.svg?logo=python&logoColor=81B441) |
 
 ### Query example
 
