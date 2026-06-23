@@ -19,9 +19,12 @@ david8 - ~~the next generation Weyland Robot~~ is lightweight Python SQL builder
 
 [![Screenshot-2026-06-17-01-03-27.png](https://i.postimg.cc/sxC0MZxH/Screenshot-2026-06-17-01-03-27.png)](https://postimg.cc/CBJ4t5jb)
 
-| Package | Size | Commits | Versions |
+| Package | Size | Commits | PyVersions |
 | ------- | ---- | ------- | -------- |
 | david8 | ![david8 code size](https://img.shields.io/github/languages/code-size/d-ganchar/david8.svg?color=green) | ![Commits](https://img.shields.io/github/commit-activity/y/d-ganchar/david8) | ![Python versions](https://img.shields.io/pypi/pyversions/david8.svg?logo=python&logoColor=81B441) |
+| david8_clickhouse | ![david8_clickhouse code size](https://img.shields.io/github/languages/code-size/d-ganchar/david8_clickhouse.svg?color=green) | ![Commits](https://img.shields.io/github/commit-activity/y/d-ganchar/david8_clickhouse) | ![Python versions](https://img.shields.io/pypi/pyversions/david8_clickhouse.svg?logo=python&logoColor=81B441) |
+| david8_duckdb | ![david8_duckdb code size](https://img.shields.io/github/languages/code-size/d-ganchar/david8_duckdb.svg?color=green) | ![Commits](https://img.shields.io/github/commit-activity/y/d-ganchar/david8_duckdb) | ![Python versions](https://img.shields.io/pypi/pyversions/david8_duckdb.svg?logo=python&logoColor=81B441) |
+| david8_postgresql | ![david8_postgresql code size](https://img.shields.io/github/languages/code-size/d-ganchar/david8_postgresql.svg?color=green) | ![Commits](https://img.shields.io/github/commit-activity/y/d-ganchar/david8_postgresql) | ![Python versions](https://img.shields.io/pypi/pyversions/david8_postgresql.svg?logo=python&logoColor=81B441) |
 | pypika | ![pypika code size](https://img.shields.io/github/languages/code-size/kayak/pypika.svg?color=yellow) | ![Commits](https://img.shields.io/github/commit-activity/y/kayak/pypika) | ![Python versions](https://img.shields.io/pypi/pyversions/pypika.svg?logo=python&logoColor=81B441) |
 
 ### Query example
