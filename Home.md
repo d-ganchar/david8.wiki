@@ -128,7 +128,7 @@ print(query.get_parameters())
 ├── functions_pg_duck.py # Deprecated since 1.6.0b1, will be removed in 0.1.0. Use functions.py
 # public API
 ├── cast_types.py        # common types: text, varchar
-├── expressions.py       # common small sql expression: desc(), val(), param(), interval()
+├── expressions.py       # common tiny sql expressions: desc(), val(), param(), interval()
 ├── frames.py            # window modes and frames: ROWS, RANGE, CURRENT ROW
 ├── functions.py         # common functions: lower(), avg(), rank()
 ├── joins.py             # common join types: left(), right()
