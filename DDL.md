@@ -15,6 +15,14 @@ See [test_create_table](https://github.com/d-ganchar/david8/blob/main/tests/test
 
 ```python
 qb.drop().table('events')  # DROP TABLE events
+qb.drop().table('events', 'game', if_exists=True)  # DROP TABLE IF EXISTS game.events
+```
+
+### DROP VIEW
+
+```python
+drop().view('events')                             # DROP VIEW events
+qb.drop().view('events', 'game', if_exists=True)  # DROP VIEW IF EXISTS game.events
 ```
 
 See [test_drop_table.py](https://github.com/d-ganchar/david8/blob/main/tests/test_drop_table.py)
