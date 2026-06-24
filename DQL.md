@@ -42,6 +42,25 @@ qb.select(
 # {'p1': 'one', 'p2': 0.5, 'p3': 1}
 ```
 
+## DISTINCT
+
+```python
+from david8.functions import lower
+
+qb.select(distinct('customer_id', lower('amount'), 'created_at'))
+# SELECT DISTINCT customer_id, lower(amount), created_at
+
+qb.select(
+    distinct('customer_id', lower('amount'), 'created_at', on=['customer_id'])
+)
+# SELECT DISTINCT ON (customer_id) customer_id, lower(amount), created_at
+
+qb.select(
+    distinct('*', on=[lower('customer_id'), 'customer_id'])
+)
+# SELECT DISTINCT ON (lower(customer_id), customer_id) *
+```
+
 ## SELECT Expression
 
 You can easily create a custom `SQL expression`:
@@ -71,6 +90,12 @@ qb.select(InsertCat('Baksya', 2))
 ```
 
 See how [predicates](https://github.com/d-ganchar/david8/wiki/Predicates) works
+
+## LIMIT, OFFSET
+
+```python
+qb.select('*').from_table('events').limit(100).offset(100) # SELECT * FROM events LIMIT 100 OFFSET 100
+```
 
 ## UNION
 
@@ -106,12 +131,12 @@ See how [predicates](https://github.com/d-ganchar/david8/wiki/Predicates) works
 
 ## JOIN
 
-Use `left()`, `right()` and `inner()` from [joins.py](https://github.com/d-ganchar/david8/blob/main/david8/joins.py) module to join tables:
+Use `joins` from [joins.py](https://github.com/d-ganchar/david8/blob/main/david8/joins.py) module to join tables:
 
 ```python
-from david8.joins import left, right, inner
-from david8.predicates import eq_c
-
+from david8.joins import left, right, inner, lateral
+from david8.predicates import eq_c, lt_c
+# inner
 (
     qb
     .select('*')
@@ -120,6 +145,7 @@ from david8.predicates import eq_c
 ).get_sql()
 # SELECT * FROM order_contacts AS oc INNER JOIN order_details AS od USING (order_id, user_id)
 
+# left + right
 (
     qb
     .select('*')
@@ -129,6 +155,26 @@ from david8.predicates import eq_c
 ).get_sql()
 # SELECT * FROM table1 AS t1 LEFT JOIN table2 AS t2 ON (t1.col1 = t2.col1 AND t1.col2 = t2.col2)
 # RIGHT JOIN table3 AS t3 ON (t1.col1 = t3.col3 AND t1.col2 = t3.col3)
+
+# lateral
+(
+    qb.select('*')
+    .from_table('customers', alias='c')
+    .join(
+        lateral()
+        .expression(
+            qb
+           .select('store_id', 'distance')
+           .from_table('stores', alias='s')
+        )
+        .as_('nearby')
+        .on(lt_c('nearby.distance', 'c.max_km'))
+    )
+)
+# SELECT * FROM customers AS c 
+# INNER JOIN LATERAL (
+#      SELECT store_id, distance FROM stores AS s
+# ) AS nearby ON (nearby.distance < c.max_km)
 
 # join query example
 (
