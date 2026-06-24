@@ -14,7 +14,7 @@ See [test_create_table](https://github.com/d-ganchar/david8/blob/main/tests/test
 ### DROP TABLE
 
 ```python
-qb.drop().table('events')  # DROP TABLE events
+qb.drop().table('events')                          # DROP TABLE events
 qb.drop().table('events', 'game', if_exists=True)  # DROP TABLE IF EXISTS game.events
 ```
 
