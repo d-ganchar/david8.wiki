@@ -46,18 +46,15 @@ qb.select(
 
 ```python
 from david8.functions import lower
+from david8.expressions import distinct as d
 
-qb.select(distinct('customer_id', lower('amount'), 'created_at'))
+qb.select(d('customer_id', lower('amount'), 'created_at'))
 # SELECT DISTINCT customer_id, lower(amount), created_at
 
-qb.select(
-    distinct('customer_id', lower('amount'), 'created_at', on=['customer_id'])
-)
+qb.select(d('customer_id', lower('amount'), 'created_at', on=['customer_id']))
 # SELECT DISTINCT ON (customer_id) customer_id, lower(amount), created_at
 
-qb.select(
-    distinct('*', on=[lower('customer_id'), 'customer_id'])
-)
+qb.select(d('*', on=[lower('customer_id'), 'customer_id']))
 # SELECT DISTINCT ON (lower(customer_id), customer_id) *
 ```
 
