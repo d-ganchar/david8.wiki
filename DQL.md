@@ -197,6 +197,64 @@ from david8.predicates import eq_c, lt_c
 # SELECT * FROM users AS u LEFT JOIN (SELECT * FROM orders) AS o ON (o.user_id = u.id)
 ```
 
+multiple `joins` as a positional argument:
+```python
+from david8.expressions import col as c
+from david8.expressions import desc as d
+from david8.expressions import val as v
+from david8.joins import asof, asof_left, inner, lateral, left, right
+from david8.predicates import between, eq, eq_c, ge_c, gt, le_c
+
+query = (
+    qb
+    .select('*')
+    .from_table('orders', alias='o')
+    .join(
+        inner().table('customers').as_('c').on(eq_c('o.user_id', 'c.user_id')),
+        left().table('shipping').as_('s').on(eq_c('o.order_id', 's.order_id')),
+        right().table('discounts').as_('d').on(
+            eq_c('o.product_id', 'd.product_id'),
+            between('o.order_ts', c('d.valid_from'), c('d.valid_to'))
+        ),
+        asof().table('prices').as_('pr').on(
+            eq_c('o.product_id', 'pr.product_id'),
+            ge_c('o.order_ts', 'pr.price_ts')
+        ),
+        asof_left().table('order_status_history').as_('hist').on(
+            eq_c('o.order_id', 'hist.order_id'),
+            ge_c('o.order_ts', 'hist.status_ts')
+        ),
+        lateral().expression(
+            qb.select('note', 'distance')
+            .from_table('manager_notes', alias='mn')
+            .where(
+                eq_c('mn.user_id', 'c.user_id'),
+                le_c('mn.note_ts', 'o.order_ts')
+            )
+            .order_by(d('mn.note_ts'))
+            .limit(1)
+        ).on(eq(v(1), v(1)))
+    )
+    .where(gt('o.order_ts', 1767225661))
+    .order_by('o.order_id')
+)
+# SELECT * FROM orders AS o
+# INNER JOIN customers AS c ON (o.user_id = c.user_id)
+# LEFT JOIN shipping AS s ON (o.order_id = s.order_id)
+# RIGHT JOIN discounts AS d ON (o.product_id = d.product_id AND o.order_ts BETWEEN d.valid_from AND d.valid_to)
+# ASOF JOIN prices AS pr ON (o.product_id = pr.product_id AND o.order_ts >= pr.price_ts)
+# ASOF LEFT JOIN order_status_history AS hist ON (o.order_id = hist.order_id AND o.order_ts >= hist.status_ts)
+# INNER JOIN LATERAL (
+#       SELECT note, distance
+#         FROM manager_notes AS mn
+#        WHERE mn.user_id = c.user_id AND mn.note_ts <= o.order_ts
+#        ORDER BY mn.note_ts DESC LIMIT 1
+# ) AS ON (1 = 1)
+# WHERE o.order_ts > %(p1)s
+# ORDER BY o.order_id
+# {'p1': 1767225661}
+```
+
 ## WHERE
 
 By default `where()` will process conditions using `AND` operator. You can change behavior using [logical_operators.py](https://github.com/d-ganchar/david8/blob/main/david8/logical_operators.py) module:
