@@ -366,6 +366,169 @@ print(con.execute(query.get_sql(), query.get_tuple_parameters()).fetchall())
 # [('i', 'index', 124), ('r', 'ordinary table', 210), ('v', 'view', 46)]
 ```
 
+### Apache Doris
+
+`docker-compose.yml`
+
+```yml
+version: "3.8"
+
+networks:
+  doris_net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.28.90.0/24
+
+services:
+  doris-fe:
+    image: apache/doris:fe-2.1.10
+    hostname: doris-fe
+    container_name: doris-fe
+    environment:
+      - FE_SERVERS=fe1:172.28.90.2:9010
+      - FE_ID=1
+    networks:
+      doris_net:
+        ipv4_address: 172.28.90.2
+    ports:
+      - "8030:8030"
+      - "9030:9030"
+      - "9010:9010"
+      - "9020:9020"
+    restart: unless-stopped
+
+  doris-be:
+    image: apache/doris:be-2.1.10
+    hostname: doris-be
+    container_name: doris-be
+    environment:
+      - FE_SERVERS=fe1:172.28.90.2:9010
+      - BE_ADDR=172.28.90.3:9050
+    networks:
+      doris_net:
+        ipv4_address: 172.28.90.3
+    ports:
+      - "8040:8040"
+      - "9050:9050"
+      - "9060:9060"
+      - "8060:8060"
+    depends_on:
+      - doris-fe
+    restart: unless-stopped
+```
+
+run containers and create db:
+
+```bash
+$ pip install pymysql
+$ docker compose up -d  # wait for BE interface
+$ mysql -h 127.0.0.1 -P 9030 -u root
+$ CREATE DATABASE david8;
+```
+
+query example:
+
+```python
+import pymysql
+
+from david8 import get_default_qb
+from david8.functions import count
+from david8.joins import inner
+from david8.predicates import eq_c, eq
+
+conn = pymysql.connect(
+    host="127.0.0.1",
+    port=9030,
+    user="root",
+    password="",
+    database="david8",
+    charset="utf8mb4",
+    cursorclass=pymysql.cursors.DictCursor,
+)
+
+
+with conn.cursor() as cursor:
+    cursor.execute("""CREATE TABLE IF NOT EXISTS sales (
+            order_id    BIGINT,
+            order_date  DATE,
+            customer    VARCHAR(100),
+            amount      DECIMAL(12,2)
+        )
+        DUPLICATE KEY(order_id, order_date)
+        PARTITION BY RANGE(order_date) (
+            PARTITION p202601 VALUES [('2026-01-01'), ('2026-02-01')),
+            PARTITION p202602 VALUES [('2026-02-01'), ('2026-03-01')),
+            PARTITION p202603 VALUES [('2026-03-01'), ('2026-04-01'))
+        )
+        DISTRIBUTED BY HASH(order_id) BUCKETS 4
+        PROPERTIES (
+            "replication_allocation" = "tag.location.default: 1"
+        );
+    """)
+
+    qb = get_default_qb()
+    query = (
+        qb
+        .insert()
+        .into('sales')
+        .record({
+            'order_id': 1001,
+            'order_date': '2026-01-01',
+            'customer': 'Guido van Rossum',
+            'amount': 4599.90,
+        })
+    )
+
+    cursor.execute(query.get_sql(), query.get_parameters())
+
+    query = (
+        qb
+        .select(
+            't.table_schema',
+            't.table_name',
+            't.engine',
+            count('p.partition_name').as_('partition_count')
+        )
+        .from_table('tables', 't', 'information_schema')
+        .join(
+            inner()
+            .table('partitions', 'information_schema')
+            .as_('p')
+            .on(
+                eq_c('t.table_schema', 'p.table_schema'),
+                eq_c('t.table_name', 'p.table_name'),
+            )
+        )
+        .where(
+            eq('t.table_schema', 'david8'),
+            eq('t.table_name', 'sales'),
+        )
+        .group_by(
+            't.table_schema',
+            't.table_name',
+            't.engine'
+        )
+    )
+
+    print(query.get_sql())
+    cursor.execute(query.get_sql(), query.get_parameters())
+    rows = cursor.fetchall()
+    for row in rows:
+        print(row)
+# SELECT t.table_schema,
+#        t.table_name,
+#        t.engine,
+#        count(p.partition_name) AS partition_count
+#   FROM information_schema.tables AS t
+#  INNER JOIN information_schema.partitions AS p ON (
+#        t.table_schema = p.table_schema AND t.table_name = p.table_name
+#  )
+#  WHERE t.table_schema = %(p1)s AND t.table_name = %(p2)s
+# GROUP BY t.table_schema, t.table_name, t.engine
+#{'table_schema': 'david8', 'table_name': 'sales', 'engine': 'Doris', 'partition_count': 3}
+```
+
 ### MySQL
 
 ```bash
