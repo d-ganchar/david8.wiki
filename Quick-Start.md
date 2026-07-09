@@ -368,7 +368,8 @@ print(con.execute(query.get_sql(), query.get_tuple_parameters()).fetchall())
 
 ### Apache Doris
 
-`docker-compose.yml`
+<details>
+  <summary>docker-compose.yml</summary>
 
 ```yml
 version: "3.8"
@@ -417,6 +418,7 @@ services:
       - doris-fe
     restart: unless-stopped
 ```
+</details>
 
 run containers and create db:
 
