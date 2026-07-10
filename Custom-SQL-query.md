@@ -1,4 +1,6 @@
-An example of how to create any custom query
+### Example
+
+An example of how to create any custom parameterized query
 
 ```python
 import dataclasses
