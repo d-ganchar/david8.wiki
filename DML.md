@@ -91,63 +91,6 @@ qb.insert().into('movie', 'art').from_expr(
 # {'p1': 'Aliens'}
 ```
 
-Insert a custom expression:
-
-```python
-import dataclasses
-
-from david8.functions import sum_
-from david8.predicates import between, ne
-from david8.protocols.dialect import DialectProtocol
-from david8.protocols.sql import ExprProtocol
-
-
-@dataclasses.dataclass(slots=True)
-class SelectTotalRevenue(ExprProtocol):
-    start: str
-    end: str
-
-    def get_sql(self, dialect: DialectProtocol) -> str:
-        return (
-            qb
-            .select(
-                'provider',
-                sum_('revenue').as_('total_revenue'),
-            )
-            .from_table('table1')
-            .where(between('date', self.start, self.end))
-            .group_by('provider')
-            .union(qb
-                .select(
-                    'provider',
-                     sum_('revenue').as_('total_revenue'),
-                )
-                .from_table('table2')
-                .where(
-                    between('date', self.start, self.end),
-                    ne('category', 'bug')
-                )
-                .group_by('provider')
-            )
-            .get_sql(dialect)
-        )
-
-qb.insert().into('total_revenue').from_expr(
-    ['provider_name', 'total_revenue'],
-    SelectTotalRevenue('2026-01-01', '2026-12-31')
-).get_sql()
-
-# INSERT INTO total_revenue (provider_name, total_revenue)
-# SELECT provider, sum(revenue) AS total_revenue
-#   FROM table1
-#  WHERE date BETWEEN %(p1)s AND %(p2)s
-#  GROUP BY provider
-#  UNION ALL
-# SELECT provider, sum(revenue) AS total_revenue
-#   FROM table2
-#  WHERE date BETWEEN %(p3)s AND %(p4)s AND category != %(p5)s
-#  GROUP BY provider
-# {'p1': '2026-01-01', 'p2': '2026-12-31', 'p3': '2026-01-01', 'p4': '2026-12-31', 'p5': 'bug'}
-```
+:bulb: see how to insert a [custom expression](https://github.com/d-ganchar/david8/wiki/Custom-SQL-expressions)
 
 :warning: `insert().from_select()`, `insert().value()`, `insert().columns()` are deprecated since [1.5.0b1](https://github.com/d-ganchar/david8/releases/tag/1.5.0b1) ([#44](https://github.com/d-ganchar/david8/issues/44))
