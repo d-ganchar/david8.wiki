@@ -121,7 +121,7 @@ print(query.get_parameters())
 - [DQL](https://github.com/d-ganchar/david8/wiki/DQL)
 - [DML](https://github.com/d-ganchar/david8/wiki/DML)
 - [DDL](https://github.com/d-ganchar/david8/wiki/DDL)
-- [Custom SQL query](https://github.com/d-ganchar/david8/wiki/Custom-SQL-query)
+- [Custom SQL expressions](https://github.com/d-ganchar/david8/wiki/Custom-SQL-expressions)
 - [Tests / Examples](https://github.com/d-ganchar/david8/tree/main/tests)
 - [Milestones](https://github.com/d-ganchar/david8/milestones)
 
