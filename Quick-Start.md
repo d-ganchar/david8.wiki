@@ -98,7 +98,7 @@ for _qb in [
 - [DQL](https://github.com/d-ganchar/david8/wiki/DQL)
 - [DML](https://github.com/d-ganchar/david8/wiki/DML)
 - [DDL](https://github.com/d-ganchar/david8/wiki/DDL)
-- [Custom SQL query](https://github.com/d-ganchar/david8/wiki/Custom-SQL-query)
+- [Custom SQL expressions](https://github.com/d-ganchar/david8/wiki/Custom-SQL-expressions)
 
 Use [Filter Object](https://docs.python.org/3/library/logging.html#filter-objects) to format SQL. [sql-formatter](https://pypi.org/project/sql-formatter/) example:
 
