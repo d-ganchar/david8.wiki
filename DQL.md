@@ -42,6 +42,8 @@ qb.select(
 # {'p1': 'one', 'p2': 0.5, 'p3': 1}
 ```
 
+See how [predicates](https://github.com/d-ganchar/david8/wiki/Predicates) works
+
 ## DISTINCT
 
 ```python
@@ -57,36 +59,6 @@ qb.select(d('customer_id', lower('amount'), 'created_at', on=['customer_id']))
 qb.select(d('*', on=[lower('customer_id'), 'customer_id']))
 # SELECT DISTINCT ON (lower(customer_id), customer_id) *
 ```
-
-## SELECT Expression
-
-You can easily create a custom `SQL expression`:
-
-```python
-import dataclasses
-
-from david8.protocols.dialect import DialectProtocol
-from david8.expressions import param as p
-from david8.protocols.sql import ExprProtocol
-
-@dataclasses.dataclass(slots=True)
-class InsertCat(ExprProtocol):
-    cat: str
-    age: int
-
-    def get_sql(self, dialect: DialectProtocol) -> str:
-        cat = p(self.cat).get_sql(dialect)
-        age = p(self.age).get_sql(dialect)
-
-        return f"insert_cat({cat}, {age})"
-
-qb.select(InsertCat('Baksya', 2))
-# SELECT insert_cat(%(p1)s, %(p2)s)
-# {'p1': 'Baksya', 'p2': 2}
-
-```
-
-See how [predicates](https://github.com/d-ganchar/david8/wiki/Predicates) works
 
 ## LIMIT, OFFSET
 
@@ -395,40 +367,7 @@ query = (
 # {'p1': 'param1'}
 ```
 
-**Custom function** example: PostgreSQL expression `CAST(json_field->>'id' AS INTEGER) > 3`: extract `id` key from `json field` and compare with an integer value:
-
-```python
-from dataclasses import dataclass
-from david8 import get_default_qb
-from david8.protocols.dml import FunctionProtocol
-from david8.expressions import param
-
-@dataclass(slots=True)
-class MyFunction(FunctionProtocol):
-    col_name: str
-    json_key: str
-    value: int | str
-
-    def get_sql(self, dialect: DialectProtocol) -> str:
-        return f"CAST({dialect.quote_ident(self.col_name)}->>'{self.json_key}' AS INTEGER) > {int(self.value)}"
-
-
-@dataclass(slots=True)
-class MyParametrizedFunction(MyFunction):
-    def get_sql(self, dialect: DialectProtocol) -> str:
-        quoted_col = dialect.quote_ident(self.col_name)
-        parameter = param(self.value).get_sql(dialect)
-        return f"CAST({quoted_col}->>'{self.json_key}' AS INTEGER) > {parameter}"
-
-
-qb = get_default_qb()
-qb.select(MyFunction('json_field', 'id', 3)).from_table('table').get_sql()
-qb.select(MyParametrizedFunction('json_field', 'id', 3)).from_table('table').get_sql()
-# [INFO]: SELECT CAST(json_field->>'id' AS INTEGER) > 3 FROM table
-# {}
-# [INFO]: SELECT CAST(json_field->>'id' AS INTEGER) > %(p1)s FROM table
-# {'p1': 3}
-```
+:bulb: see how to create a [custom function](https://github.com/d-ganchar/david8/wiki/Custom-SQL-expressions)
 
 ## WINDOW Functions
 
