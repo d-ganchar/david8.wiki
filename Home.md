@@ -119,7 +119,7 @@ print(query.get_parameters())
 
 - [docs](https://d-ganchar.github.io/david8/)
 - [Examples](https://github.com/d-ganchar/david8/wiki/Quick-Start)
-- [Tests / Examples](https://github.com/d-ganchar/david8/tree/main/tests)
+- [Tests](https://github.com/d-ganchar/david8/tree/main/tests)
 - [Milestones](https://github.com/d-ganchar/david8/milestones)
 
 ### Package Structure
