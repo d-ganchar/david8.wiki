@@ -15,9 +15,9 @@ david8 - ~~the next generation Weyland Robot~~ is lightweight Python SQL builder
 ### Comparison
 
 [SQL query](https://github.com/d-ganchar/david8/blob/main/benchmarks/test_select_benchmarks.py#L1) from _benchmarks_. Syntax comparison: [pypika](https://github.com/d-ganchar/david8/blob/main/benchmarks/select_pypika.py), [sqlalchemy](https://github.com/d-ganchar/david8/blob/main/benchmarks/select_sqlalchemy.py), [david8](https://github.com/d-ganchar/david8/blob/main/benchmarks/select_david8.py). 
-`1.2.0b1` [results](https://github.com/d-ganchar/david8/actions/runs/27608205346/job/81625839492):
+`1.9.0b1` [results](https://github.com/d-ganchar/david8/actions/runs/29318241006/job/87037363108):
 
-[![Screenshot-2026-06-17-01-03-27.png](https://i.postimg.cc/sxC0MZxH/Screenshot-2026-06-17-01-03-27.png)](https://postimg.cc/CBJ4t5jb)
+[![Screenshot-2026-07-14-10-34-52.png](https://i.postimg.cc/xCJh2gLz/Screenshot-2026-07-14-10-34-52.png)](https://postimg.cc/JD8P3N6r)
 
 | Package | Size | Commits | Pull Requests | Contributors |
 | ------- | ---- | ------- | ------------ | ------------ |
